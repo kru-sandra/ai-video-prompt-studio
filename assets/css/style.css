@@ -220,3 +220,45 @@ body.ebook-landing{min-height:100vh;margin:0;background:#050505;color:#fff}
  .ebook-landing .landing-copy .primary-btn{max-width:100%;padding:13px 16px;font-size:14px}
  .ebook-landing footer{padding:10px 14px 16px;font-size:9px}
 }
+/* Warm ivory brand palette — replace harsh black landing background */
+body.ebook-landing{
+  background:#f7f0e8;
+  color:#493126;
+}
+.ebook-landing .topbar{
+  background:#fbf8f3;
+  color:#493126;
+  border-bottom:1px solid #eadfd3;
+}
+.ebook-landing .brand small{color:#8a7567}
+.ebook-landing .brand-mark{
+  color:#a77b48;
+  border-color:#d9c3a4;
+}
+.ebook-landing .brand-note{color:#a65d58}
+.ebook-landing .landing-main{background:transparent}
+.ebook-landing .landing-cover{background:transparent}
+.ebook-landing .landing-cover img{
+  border-radius:3px;
+  box-shadow:0 14px 34px rgba(75,48,34,.13);
+}
+.ebook-landing .landing-copy .eyebrow{color:#a65d58}
+.ebook-landing .landing-copy h1{color:#493126}
+.ebook-landing .landing-copy h1 em{color:#9e2727}
+.ebook-landing .landing-copy h2{color:#63483b}
+.ebook-landing .landing-copy>p:not(.eyebrow){color:#79685d}
+.ebook-landing .landing-copy .primary-btn{
+  background:#a92e32;
+  color:#fff;
+  border-radius:14px;
+  box-shadow:0 7px 18px rgba(116,39,38,.16);
+}
+.ebook-landing footer{
+  border-top:1px solid #e7dbcf;
+  color:#8a786b;
+}
+@media(max-width:760px){
+  .ebook-landing .landing-cover img{
+    box-shadow:0 10px 25px rgba(75,48,34,.12);
+  }
+}
