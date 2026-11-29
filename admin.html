@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6eee5">
+<title>Admin Dashboard | 100 VIDEO PROMPTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/auth.css">
+<style>
+.dashboard{width:min(100%,1000px);margin:0 auto;padding:30px 20px 60px}.dash-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.dash-head h1{font-size:28px}.dash-head p{color:var(--muted);font-size:12px;margin:5px 0}.secondary-btn{border:1px solid var(--line);background:#fffdfa;color:var(--brown);border-radius:7px;padding:9px 14px;font:400 12px 'Kanit';cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.stat{background:#fffdfa;border:1px solid var(--line);border-radius:10px;padding:18px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font:600 30px 'Playfair Display';margin-top:5px;color:var(--rose)}.panel{background:#fffdfa;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}.panel h2{font-size:16px;font-weight:500;margin:0 0 12px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:400}.status-active{color:#39754f}.status-suspended{color:#a52d32}.hint{font-size:11px;color:var(--muted);line-height:1.7}.dash-message{font-size:12px;color:var(--muted);margin:12px 0}.dash-message.error{color:#a52d32}@media(max-width:650px){.stats{grid-template-columns:1fr}.dash-head h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="auth-top"><a class="brand" href="index.html"><span class="brand-mark">KS</span><span>KRU SANDRA<small>100 VIDEO PROMPTS · ADMIN</small></span></a><button id="logout" class="secondary-btn">ออกจากระบบ</button></header>
+<main class="dashboard">
+<div class="dash-head"><div><p class="eyebrow">PRIVATE ADMIN AREA</p><h1>ภาพรวมการใช้งาน</h1><p id="admin-email">กำลังตรวจสอบสิทธิ์ผู้ดูแล...</p></div><button id="refresh" class="secondary-btn">รีเฟรชข้อมูล</button></div>
+<p id="message" class="dash-message" role="status" aria-live="polite"></p>
+<section class="stats">
+<div class="stat"><small>สมาชิกทั้งหมด</small><strong id="total-members">—</strong></div>
+<div class="stat"><small>สมาชิกที่ใช้งานได้</small><strong id="active-members">—</strong></div>
+<div class="stat"><small>ผู้ใช้งานที่มีบันทึกกิจกรรม</small><strong id="unique-users">—</strong></div>
+</section>
+<section class="panel"><h2>สมาชิก</h2><div class="table-wrap"><table><thead><tr><th>อีเมล</th><th>สิทธิ์</th><th>สถานะ</th><th>วันที่สร้างบัญชี</th></tr></thead><tbody id="members"><tr><td colspan="4">กำลังโหลด...</td></tr></tbody></table></div></section>
+<section class="panel"><h2>บันทึกการใช้งานล่าสุด</h2><div class="table-wrap"><table><thead><tr><th>เวลา</th><th>กิจกรรม</th><th>หน้า</th></tr></thead><tbody id="events"><tr><td colspan="3">กำลังโหลด...</td></tr></tbody></table></div></section>
+<p class="hint">ข้อมูลในหน้านี้อ่านได้เฉพาะ Admin ตามนโยบาย RLS ของฐานข้อมูล หน้านี้เป็นแดชบอร์ดอ่านข้อมูลเท่านั้น การเชิญสมาชิกและระงับบัญชีจะเพิ่มผ่าน Server Function ในขั้นตอนถัดไป</p>
+</main>
+<footer>© Kru Sandra · 100 VIDEO PROMPTS</footer>
+<script type="module" src="assets/js/admin.js"></script>
+</body></html>
