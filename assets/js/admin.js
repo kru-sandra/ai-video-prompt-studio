@@ -36,10 +36,12 @@ $('invite-form').addEventListener('submit',async(event)=>{
  const button=$('invite-submit'), output=$('invite-message');
  button.disabled=true;output.textContent='กำลังส่งคำเชิญ...';output.className='dash-message';
  try{
-  const {data:{session},error:sessionError}=await supabase.auth.getSession();
-  if(sessionError||!session) throw new Error('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่');
   const {data,error}=await supabase.functions.invoke('invite-member',{body:{email}});
-  if(error) throw new Error(data?.error||error.message||'ส่งคำเชิญไม่สำเร็จ');
+  if(error){
+   let detail=error.message||'ส่งคำเชิญไม่สำเร็จ';
+   try{const payload=await error.context.json();detail=payload.detail||payload.error||detail;}catch{}
+   throw new Error(detail);
+  }
   if(data?.error) throw new Error(data.error);
   output.textContent=data.message||'ส่งคำเชิญแล้ว';output.className='dash-message';
   $('invite-email').value='';
