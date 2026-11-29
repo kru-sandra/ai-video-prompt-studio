@@ -15,8 +15,9 @@ Deno.serve(async (req) => {
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!serviceRoleKey) return respond({ error: "Server is not configured" }, 500);
+  // Supabase reserves the SUPABASE_ prefix for built-in secrets.
+  const serviceRoleKey = Deno.env.get("APP_SERVICE_ROLE_KEY");
+  if (!serviceRoleKey) return respond({ error: "Server is not configured: APP_SERVICE_ROLE_KEY is missing" }, 500);
 
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return respond({ error: "กรุณาเข้าสู่ระบบ Admin" }, 401);
@@ -36,13 +37,16 @@ Deno.serve(async (req) => {
     .from("member_profiles").select("role,status")
     .eq("user_id", userData.user.id).maybeSingle();
   if (adminError || adminProfile?.role !== "admin" || adminProfile?.status !== "active") {
-    return respond({ error: "ไม่มีสิทธิ์ดำเนินการ เฉพาะ Admin ที่ใช้งานได้เท่านั้น" }, 403);
+    return respond({
+      error: "ไม่มีสิทธิ์ดำเนินการ เฉพาะ Admin ที่ใช้งานได้เท่านั้น",
+      detail: adminError?.message || "ไม่พบโปรไฟล์ Admin ที่ตรงกับบัญชีที่เข้าสู่ระบบ หรือสถานะ/role ไม่ถูกต้อง",
+    }, 403);
   }
 
   let body: { email?: string };
   try { body = await req.json(); } catch { return respond({ error: "ข้อมูลคำขอไม่ถูกต้อง" }, 400); }
   const email = String(body.email || "").trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respond({ error: "กรุณากรอกอีเมลให้ถูกต้อง" }, 400);
+  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return respond({ error: "กรุณากรอกอีเมลให้ถูกต้อง" }, 400);
   if (email === userData.user.email?.toLowerCase()) return respond({ error: "อีเมลนี้เป็นบัญชี Admin อยู่แล้ว" }, 400);
 
   const redirectTo = "https://kru-sandra.github.io/ai-video-prompt-studio/reset-password.html";
