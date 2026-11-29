@@ -5,3 +5,20 @@
 .detail-wrap{max-width:800px}.detail-preview{max-width:430px;margin:0 auto 24px;border-radius:8px;overflow:hidden;background:#ead6ce;aspect-ratio:4/5}.preview-placeholder{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#98776c;gap:8px}.preview-placeholder span{font-size:42px}.preview-placeholder b{font-size:14px;font-weight:500}.preview-placeholder small{font-size:11px}.prompt-panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px;margin:16px 0}.panel-heading{display:flex;justify-content:space-between;align-items:center}.panel-heading h2{font-size:19px;font-weight:500;margin:0}.panel-heading .eyebrow{margin-bottom:5px}.prompt-empty{background:#faf6f1;border:1px dashed #dfd0c4;border-radius:5px;padding:18px;margin:16px 0;color:var(--muted);font-size:12px;line-height:1.9;white-space:pre-wrap;min-height:90px}.copy-btn{border:0;background:var(--brown);color:white;padding:11px 15px;border-radius:4px;font:400 12px 'Kanit';cursor:pointer}.copy-btn:disabled{opacity:.4;cursor:not-allowed}.tip-box{background:#f2e6dc;border-left:3px solid var(--gold);padding:15px 18px;margin-top:20px;font-size:12px}.tip-box p{margin:5px 0 0;color:var(--muted);line-height:1.8}
 @media(max-width:760px){.topbar{height:62px;padding:0 16px}.brand{font-size:11px}.brand-mark{width:33px;height:33px}.gemini-pill{font-size:9px;padding:6px 9px}.hero{padding:45px 22px 50px;grid-template-columns:1fr;gap:18px;text-align:center}.hero h1{font-size:46px}.hero-desc{font-size:13px;margin:15px auto 22px}.hero-meta{justify-content:center;font-size:10px;gap:10px}.hero-art{height:330px}.art-card{transform-origin:center}.front-card{transform:rotate(-5deg) scale(.88)}.back-card{transform:rotate(10deg) translate(20px,0) scale(.88)}.tag-one{right:5%}.tag-two{left:5%}.intro-strip{padding:18px 22px;gap:14px;grid-template-columns:1fr}.intro-strip>div{gap:12px}.strip-icon{font-size:19px}.welcome{padding:58px 20px}.welcome h2{font-size:28px}.page-wrap{padding:24px 15px 55px}.page-heading{padding:28px 0 24px}.page-heading h1{font-size:40px}.prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card-info{padding:9px}.card-info b{font-size:11px}.thumb-number{top:7px;left:7px}.pagination{gap:5px}.page-btn{min-width:32px;height:32px}.prompt-panel{padding:16px}.detail-preview{max-width:100%}footer{padding:17px 16px}}
 @media(min-width:761px) and (max-width:980px){.prompt-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{gap:25px}}
+
+/* 100 VIDEO PROMPTS landing page */
+.brand-note{font-size:10px;letter-spacing:1.6px;color:var(--rose);white-space:nowrap}
+.hero-subtitle{font-size:20px;font-weight:500;letter-spacing:.2px;margin:14px 0 0;color:var(--brown)}
+.cover-art{height:auto;min-height:420px}
+.cover-frame{position:relative;width:min(100%,340px);padding:10px;background:#fffdfa;border:1px solid var(--line);border-radius:5px;box-shadow:0 24px 65px rgba(73,55,47,.16);transform:rotate(2deg)}
+.cover-frame img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.cover-art .tag-one{top:45px;right:0}
+.cover-art .tag-two{bottom:45px;left:0}
+@media(max-width:760px){
+  .brand-note{font-size:8px;letter-spacing:1px}
+  .hero-subtitle{font-size:17px}
+  .cover-art{min-height:360px;height:auto;padding:12px 0 20px}
+  .cover-frame{width:min(72%,280px)}
+  .cover-art .tag-one{top:28px;right:1%}
+  .cover-art .tag-two{bottom:28px;left:1%}
+}
