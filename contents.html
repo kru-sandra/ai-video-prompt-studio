@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f1e9">
+  <title>สารบัญ | 100 VIDEO PROMPTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.style.visibility='hidden';</script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">KS</span><span>KRU SANDRA<small>100 VIDEO PROMPTS</small></span></a><a class="back-link" href="#" id="logout-link">ออกจากระบบ</a></header>
+  <main class="page-wrap">
+    <a class="back-link" href="index.html">← กลับหน้าหลัก</a>
+    <section class="page-heading"><p class="eyebrow">YOUR PRIVATE LIBRARY</p><h1>สารบัญ <em>eBook</em></h1><p>เลือกเนื้อหาที่ต้องการใช้งาน</p></section>
+    <section class="toc-grid">
+      <a class="toc-card" href="lessons.html"><span class="toc-icon">✦</span><span class="toc-kicker">START HERE</span><strong>วิธีการใช้งาน AI สร้าง VDO</strong><small>เรียนรู้ขั้นตอนและแนวทางการใช้งาน</small><span class="toc-arrow">เปิดบทเรียน ↗</span></a>
+      <a class="toc-card" href="gallery.html"><span class="toc-icon">▧</span><span class="toc-kicker">100 PROMPT COLLECTION</span><strong>Prompt ปักตะกร้า</strong><small>เลือกดู Prompt 001–100 เรียงตามลำดับ</small><span class="toc-arrow">เปิดคลัง Prompt ↗</span></a>
+    </section>
+  </main>
+  <footer><span>© Kru Sandra</span><span>100 VIDEO PROMPTS ♡</span></footer>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const supabase=createClient('https://mcrqkinuaoyycrolqcpc.supabase.co','sb_publishable_VgyaodaqNjjO2OtcJjGBuw_9mDKGeTH');
+    document.getElementById('logout-link').addEventListener('click',async e=>{e.preventDefault();await supabase.auth.signOut();location.replace('login.html');});
+  </script>
+  <script type="module" src="assets/js/member-guard.js"></script>
+</body>
+</html>
