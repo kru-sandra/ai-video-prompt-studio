@@ -36,7 +36,9 @@ form.addEventListener('submit', async (event) => {
     const {error:logError}=await supabase.from('usage_events').insert({user_id:data.user.id,event_type:'login',page_path:'/login.html'});
     if(logError) console.warn('Usage event could not be recorded:',logError.message);
     show('เข้าสู่ระบบสำเร็จ กำลังเปิดคลัง Prompt...','success');
-    location.replace(profile.role==='admin'?'admin.html':'gallery.html');
+    const requested = new URLSearchParams(location.search).get('next') || 'contents.html';
+    const allowed = /^(contents|gallery|lessons|prompt)\.html(?:\?.*)?$/;
+    location.replace(profile.role === 'admin' ? 'admin.html' : (allowed.test(requested) ? requested : 'contents.html'));
   } catch(error) {
     show(error.message || 'เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบอีเมลและรหัสผ่าน','error');
     button.disabled=false;
