@@ -262,3 +262,160 @@ body.ebook-landing{
     box-shadow:0 10px 25px rgba(75,48,34,.12);
   }
 }
+
+/* Polished landing page: warm, readable, balanced, responsive */
+body.ebook-landing{
+  background:#f6eee5 !important;
+  color:#49352c !important;
+  min-height:100vh;
+}
+body.ebook-landing .topbar{
+  height:66px;
+  padding:0 max(20px,calc((100% - 1040px)/2));
+  background:#fffaf4 !important;
+  color:#49352c !important;
+  border-bottom:1px solid #eadfd2 !important;
+  backdrop-filter:none;
+}
+body.ebook-landing .brand{color:#49352c}
+body.ebook-landing .brand small{color:#927c6e}
+body.ebook-landing .brand-mark{
+  color:#a77b48 !important;
+  border-color:#d7bea0 !important;
+}
+body.ebook-landing .brand-note{
+  color:#a65d58 !important;
+  font-size:9px;
+  letter-spacing:1.4px;
+}
+body.ebook-landing main.landing-main{
+  width:100%;
+  max-width:680px !important;
+  margin:0 auto;
+  padding:24px 24px 20px;
+}
+body.ebook-landing .landing-cover{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto;
+  background:transparent !important;
+}
+body.ebook-landing .landing-cover img{
+  display:block;
+  width:auto !important;
+  max-width:min(100%,420px) !important;
+  max-height:62svh !important;
+  height:auto !important;
+  object-fit:contain !important;
+  object-position:center;
+  border-radius:5px;
+  box-shadow:0 16px 36px rgba(77,51,37,.14);
+}
+body.ebook-landing .landing-copy{
+  max-width:540px;
+  margin:0 auto;
+  padding:20px 12px 14px;
+  text-align:center;
+}
+body.ebook-landing .landing-copy .eyebrow{
+  color:#b36d72 !important;
+  font-size:9px;
+  letter-spacing:2.4px;
+  margin:0 0 7px;
+}
+body.ebook-landing .landing-copy h1{
+  color:#49352c !important;
+  font-size:clamp(27px,3vw,36px);
+  font-weight:600;
+  line-height:1.15;
+  margin:0;
+}
+body.ebook-landing .landing-copy h1 em{
+  color:#a52d32 !important;
+  font-style:normal;
+}
+body.ebook-landing .landing-copy h2{
+  color:#65483b !important;
+  font-size:17px;
+  font-weight:500;
+  margin:7px 0 5px;
+}
+body.ebook-landing .landing-copy>p:not(.eyebrow){
+  max-width:470px;
+  color:#806e62 !important;
+  font-size:13px;
+  line-height:1.75;
+  margin:6px auto 14px;
+}
+body.ebook-landing .landing-copy .primary-btn{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:min(100%,360px);
+  margin:14px auto 0;
+  padding:14px 22px;
+  background:#a52d32 !important;
+  color:#fff !important;
+  border:0;
+  border-radius:10px;
+  box-shadow:0 7px 18px rgba(133,42,43,.16);
+  font-size:15px;
+  font-weight:500;
+}
+body.ebook-landing .landing-copy .primary-btn:hover{
+  background:#872328 !important;
+}
+body.ebook-landing footer{
+  max-width:680px;
+  margin:0 auto;
+  padding:14px 24px 20px;
+  border-top:1px solid #e8dbcf !important;
+  color:#927f72 !important;
+}
+@media(max-width:760px){
+  body.ebook-landing .topbar{
+    height:58px;
+    padding:0 16px;
+  }
+  body.ebook-landing .brand{font-size:10px;letter-spacing:1.2px}
+  body.ebook-landing .brand-mark{width:33px;height:33px}
+  body.ebook-landing .brand-note{font-size:7px;letter-spacing:.8px}
+  body.ebook-landing main.landing-main{
+    max-width:100% !important;
+    padding:14px 16px 12px;
+  }
+  body.ebook-landing .landing-cover img{
+    width:auto !important;
+    max-width:100% !important;
+    max-height:54svh !important;
+    height:auto !important;
+    box-shadow:0 10px 24px rgba(77,51,37,.13);
+  }
+  body.ebook-landing .landing-copy{padding:16px 2px 10px}
+  body.ebook-landing .landing-copy .eyebrow{font-size:8px;margin-bottom:6px}
+  body.ebook-landing .landing-copy h1{font-size:25px}
+  body.ebook-landing .landing-copy h2{font-size:15px;margin:5px 0}
+  body.ebook-landing .landing-copy>p:not(.eyebrow){
+    font-size:11px;
+    line-height:1.6;
+    margin:5px auto 10px;
+  }
+  body.ebook-landing .landing-copy .primary-btn{
+    width:100%;
+    max-width:360px;
+    margin-top:11px;
+    padding:13px 18px;
+    font-size:14px;
+    border-radius:10px;
+  }
+  body.ebook-landing footer{
+    padding:12px 16px 18px;
+    font-size:9px;
+  }
+}
+@media(max-width:390px){
+  body.ebook-landing .landing-cover img{max-height:49svh !important}
+  body.ebook-landing .landing-copy h1{font-size:23px}
+}
