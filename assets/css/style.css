@@ -93,3 +93,40 @@
   .landing-copy .primary-btn{padding:11px 22px;font-size:13px;min-width:230px}
   body>footer{padding:13px 16px}
 }
+
+/* Match the centered eBook landing layout: restrained cover width, not full-bleed */
+body:has(.landing-main){background:#050505;color:#fff}
+body:has(.landing-main) .topbar{background:#050505;border-bottom-color:#242424;color:#fff}
+body:has(.landing-main) .brand small{color:#aaa}
+body:has(.landing-main) .brand-mark{color:#f45aa4;border-color:#f45aa4}
+body:has(.landing-main) .brand-note{color:#f5a0c8}
+body:has(.landing-main) .landing-main{width:100%;max-width: none;margin:0 auto;padding:18px 16px 20px}
+body:has(.landing-main) .landing-cover{width:100%;display:flex;justify-content:center;align-items:center;background:transparent}
+body:has(.landing-main) .landing-cover img{
+  display:block;width:min(100%,460px);height:auto;max-height:68svh;
+  object-fit:contain;object-position:center;margin:0 auto
+}
+body:has(.landing-main) .landing-copy{max-width:460px;margin:0 auto;text-align:center;padding:16px 12px 12px}
+body:has(.landing-main) .landing-copy .eyebrow{color:#f58bb8}
+body:has(.landing-main) .landing-copy h1{color:#fff}
+body:has(.landing-main) .landing-copy h1 em{color:#ff72ad}
+body:has(.landing-main) .landing-copy h2{color:#fff}
+body:has(.landing-main) .landing-copy>p:not(.eyebrow){color:#c7c0c0}
+body:has(.landing-main) .landing-copy .primary-btn{
+  display:flex;width:min(100%,416px);margin:12px auto 0;justify-content:center;
+  background:#f64fa0;color:#fff;border-radius:18px;padding:16px 22px;
+  box-shadow:none;font-size:16px
+}
+body:has(.landing-main) footer{border-top-color:#222;color:#aaa}
+@media(max-width:760px){
+  body:has(.landing-main) .landing-main{padding:10px 16px 14px}
+  body:has(.landing-main) .landing-cover img{
+    width:min(100%,460px);height:auto;max-height:62svh;object-fit:contain
+  }
+  body:has(.landing-main) .landing-copy{padding:12px 4px 10px}
+  body:has(.landing-main) .landing-copy .eyebrow{font-size:8px}
+  body:has(.landing-main) .landing-copy h1{font-size:27px}
+  body:has(.landing-main) .landing-copy h2{font-size:15px}
+  body:has(.landing-main) .landing-copy>p:not(.eyebrow){font-size:11px;line-height:1.55}
+  body:has(.landing-main) .landing-copy .primary-btn{width:min(100%,416px);padding:14px 18px;font-size:14px}
+}
