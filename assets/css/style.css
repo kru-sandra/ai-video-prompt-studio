@@ -168,3 +168,23 @@ body:has(.landing-main) footer{border-top-color:#222;color:#aaa}
   }
   .cover-art .float-tag{display:none}
 }
+
+/* Increase cover display width while keeping it centered and proportional */
+body:has(.landing-main) .landing-main{max-width:760px}
+body:has(.landing-main) .landing-cover img{
+  width:min(90vw,620px);
+  max-width:620px;
+  height:auto;
+  max-height:72svh;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:760px){
+  body:has(.landing-main) .landing-cover img{
+    width:90vw;
+    max-width:620px;
+    height:auto;
+    max-height:68svh;
+    object-fit:contain;
+  }
+}
