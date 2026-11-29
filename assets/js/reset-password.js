@@ -6,7 +6,7 @@ const updateForm=document.getElementById('update-form');
 const show=(text,type='')=>{message.textContent=text;message.className='auth-message '+type;};
 const params=new URLSearchParams(location.search);
 const hash=new URLSearchParams(location.hash.replace(/^#/,''));
-const recovery=params.get('type')==='recovery'||hash.get('type')==='recovery';
+const recovery=['recovery','invite'].includes(params.get('type'))||['recovery','invite'].includes(hash.get('type'));
 if(recovery){
   requestForm.hidden=true;updateForm.hidden=false;
   document.getElementById('reset-intro').textContent='กำหนดรหัสผ่านใหม่สำหรับบัญชีของคุณ';
