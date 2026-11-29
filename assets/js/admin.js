@@ -30,3 +30,20 @@ function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 $('refresh').addEventListener('click',load);
 $('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.replace('login.html');});
 load();
+$('invite-form').addEventListener('submit',async(event)=>{
+ event.preventDefault();
+ const email=$('invite-email').value.trim();
+ const button=$('invite-submit'), output=$('invite-message');
+ button.disabled=true;output.textContent='กำลังส่งคำเชิญ...';output.className='dash-message';
+ try{
+  const {data:{session},error:sessionError}=await supabase.auth.getSession();
+  if(sessionError||!session) throw new Error('Session หมดอายุ กรุณาเข้าสู่ระบบใหม่');
+  const {data,error}=await supabase.functions.invoke('invite-member',{body:{email}});
+  if(error) throw new Error(data?.error||error.message||'ส่งคำเชิญไม่สำเร็จ');
+  if(data?.error) throw new Error(data.error);
+  output.textContent=data.message||'ส่งคำเชิญแล้ว';output.className='dash-message';
+  $('invite-email').value='';
+  await load();
+ }catch(error){output.textContent=error.message;output.className='dash-message error';}
+ finally{button.disabled=false;}
+});
