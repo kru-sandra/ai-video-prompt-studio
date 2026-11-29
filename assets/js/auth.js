@@ -12,12 +12,29 @@ form.addEventListener('submit', async (event) => {
   try {
     const {data,error}=await supabase.auth.signInWithPassword({email,password});
     if(error) throw error;
-    const {data:profile,error:profileError}=await supabase.from('member_profiles').select('role,status').eq('user_id',data.user.id).maybeSingle();
-    if(profileError || !profile || profile.status!=='active'){
+    const {data:profile,error:profileError}=await supabase.from('member_profiles')
+      .select('role,status,force_password_change')
+      .eq('user_id',data.user.id).maybeSingle();
+    if(profileError) {
       await supabase.auth.signOut();
-      throw new Error('บัญชีนี้ยังไม่มีสิทธิ์ใช้งาน หรือถูกระงับ กรุณาติดต่อผู้ดูแล');
+      throw new Error('เข้าสู่ระบบ Auth สำเร็จ แต่ฐานข้อมูลอ่านสิทธิ์สมาชิกไม่สำเร็จ ('+profileError.code+'): '+profileError.message);
     }
-    await supabase.from('usage_events').insert({user_id:data.user.id,event_type:'login',page_path:'/login.html'});
+    if(!profile) {
+      await supabase.auth.signOut();
+      throw new Error('พบผู้ใช้ในระบบ Auth แต่ไม่พบแถวสมาชิกที่ผูกกับ User ID นี้ กรุณาตรวจสอบ user_id ใน member_profiles');
+    }
+    if(profile.status!=='active') {
+      await supabase.auth.signOut();
+      throw new Error('บัญชีนี้มีสถานะ '+profile.status+' จึงยังเข้าใช้งานไม่ได้ กรุณาติดต่อผู้ดูแล');
+    }
+    if(profile.force_password_change) {
+      show('บัญชีนี้ต้องตั้งรหัสผ่านใหม่ก่อนใช้งาน กรุณาใช้เมนูตั้งรหัสผ่านใหม่','error');
+      await supabase.auth.signOut();
+      button.disabled=false;
+      return;
+    }
+    const {error:logError}=await supabase.from('usage_events').insert({user_id:data.user.id,event_type:'login',page_path:'/login.html'});
+    if(logError) console.warn('Usage event could not be recorded:',logError.message);
     show('เข้าสู่ระบบสำเร็จ กำลังเปิดคลัง Prompt...','success');
     location.replace(profile.role==='admin'?'admin.html':'gallery.html');
   } catch(error) {
