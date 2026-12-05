@@ -1,26 +1,11 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 (() => {
-  const rawId = new URLSearchParams(location.search).get('id') || '1';
-  const numericId = Number(rawId);
-  const id = Number.isInteger(numericId) && numericId >= 1 && numericId <= 100 ? numericId : 1;
-  const label = String(id).padStart(3, '0');
-  const title = document.getElementById('prompt-title');
-  title.textContent = 'Prompt ';
-  const emphasis = document.createElement('em');
-  emphasis.textContent = label;
-  title.appendChild(emphasis);
-
-  document.querySelectorAll('[data-copy]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const target = document.getElementById(button.dataset.copy);
-      if (!target || !target.textContent.trim()) return;
-      try {
-        await navigator.clipboard.writeText(target.textContent);
-        const old = button.textContent;
-        button.textContent = 'คัดลอกแล้ว ✓';
-        setTimeout(() => button.textContent = old, 1600);
-      } catch {
-        button.textContent = 'ไม่สามารถคัดลอกได้';
-      }
-    });
-  });
+ const supabase=createClient('https://mcrqkinuaoyycrolqcpc.supabase.co','sb_publishable_VgyaodaqNjjO2OtcJjGBuw_9mDKGeTH');
+ const params=new URLSearchParams(location.search),id=params.get('id');
+ const title=document.getElementById('prompt-title'),subtitle=document.getElementById('prompt-subtitle'),preview=document.getElementById('detail-preview'),thai=document.getElementById('thai-prompt'),english=document.getElementById('english-prompt');
+ const find=(r,keys)=>{for(const k of keys)if(r[k]!=null&&String(r[k]).trim())return String(r[k]);return ''};
+ function setPrompt(el,value){el.textContent=value||'ไม่มีข้อมูล Prompt ในภาษานี้';el.classList.toggle('prompt-empty',!value)}
+ function addCopy(button,target){button.disabled=!target.textContent.trim()||target.classList.contains('prompt-empty');button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(target.textContent);const old=button.textContent;button.textContent='คัดลอกแล้ว ✓';setTimeout(()=>button.textContent=old,1500)}catch{button.textContent='คัดลอกไม่สำเร็จ'}})}
+ async function load(){if(!id){subtitle.textContent='ไม่พบรหัส Prompt';return}try{const {data:{session},error:se}=await supabase.auth.getSession();if(se)throw se;if(!session)throw new Error('กรุณาเข้าสู่ระบบ');const {data,error}=await supabase.from('prompts').select('*').eq('id',id).eq('is_published',true).maybeSingle();if(error)throw error;if(!data)throw new Error('ไม่พบ Prompt หรือบัญชีนี้ไม่มีสิทธิ์เข้าถึง');const name=find(data,['title_th','title','name','prompt_title'])||'Prompt '+id;title.replaceChildren(document.createTextNode('Prompt '));const em=document.createElement('em');em.textContent=name;title.append(em);subtitle.textContent=find(data,['description','subtitle','category'])||'Prompt สำหรับสมาชิก eBook';const image=find(data,['image_url','preview_url','thumbnail_url','cover_url','image']);preview.replaceChildren();if(image){const img=document.createElement('img');img.src=image;img.alt=name;img.style.cssText='display:block;width:100%;height:auto;object-fit:contain';preview.append(img)}else{const p=document.createElement('div');p.className='preview-placeholder';p.textContent='ไม่มีภาพตัวอย่างสำหรับ Prompt นี้';preview.append(p)}setPrompt(thai,find(data,['prompt_th','thai_prompt','prompt_text','prompt','content_th']));setPrompt(english,find(data,['prompt_en','english_prompt','prompt_english','content_en']));document.querySelectorAll('[data-copy]').forEach(b=>{b.disabled=false;addCopy(b,document.getElementById(b.dataset.copy))});}catch(e){subtitle.textContent=e.message||'โหลดข้อมูลไม่สำเร็จ';setPrompt(thai,'');setPrompt(english,'');preview.textContent='ไม่สามารถแสดงรายละเอียด Prompt ได้';console.error('Prompt detail load failed',e)}}
+ load();
 })();
