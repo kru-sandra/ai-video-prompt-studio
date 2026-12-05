@@ -1,0 +1,8 @@
+project_id = "mcrqkinuaoyycrolqcpc"
+
+# Username/password login is intentionally a public entry point.
+# The function itself validates inputs, rate-limits by normalized username,
+# and performs Supabase Auth password verification. Other functions retain
+# the default JWT gateway verification.
+[functions.username-login]
+verify_jwt = false
