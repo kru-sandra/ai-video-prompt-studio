@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ตั้งค่าการเข้าสู่ระบบ | Kru Sandra</title><link rel="stylesheet" href="assets/css/auth.css"></head>
+<body><header class="auth-top"><a class="brand" href="contents.html"><span class="brand-mark">KS</span><span>KRU SANDRA<small>MEMBER AREA</small></span></a><a class="home-link" href="contents.html">กลับสารบัญ</a></header>
+<main class="auth-shell"><section class="auth-card"><p class="eyebrow">ACCOUNT SECURITY</p><h1>ตั้งค่าการเข้าสู่ระบบ</h1><p class="intro">คุณไม่สามารถดูข้อมูลโปรไฟล์ได้ แต่เปลี่ยน Username หรือ Password ได้โดยยืนยันรหัสผ่านเดิม</p>
+<form id="settings-form"><label for="old-password">รหัสผ่านเดิม (จำเป็น)</label><input id="old-password" type="password" autocomplete="current-password" required>
+<label for="new-username">Username ใหม่ (เว้นว่างหากไม่เปลี่ยน)</label><input id="new-username" type="text" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]{3,32}" autocomplete="username">
+<label for="new-password">Password ใหม่ (เว้นว่างหากไม่เปลี่ยน)</label><input id="new-password" type="password" minlength="10" autocomplete="new-password">
+<label for="confirm-password">ยืนยัน Password ใหม่</label><input id="confirm-password" type="password" minlength="10" autocomplete="new-password">
+<button class="primary-btn" type="submit">บันทึกการเปลี่ยนแปลง</button></form><p id="message" class="auth-message" role="status" aria-live="polite"></p></section></main>
+<script type="module" src="assets/js/account-settings.js"></script></body></html>
