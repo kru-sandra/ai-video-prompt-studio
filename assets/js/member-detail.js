@@ -24,12 +24,20 @@ async function init(){
 }
 
 async function loadUsageHistory(){
- const status=$('history-message'), rows=$('history-rows');
- status.textContent='กำลังโหลดประวัติการใช้งาน…';
- const {data,error}=await supabase.from('usage_events').select('user_id,event_type,page_path,created_at').eq('user_id',memberId).order('created_at',{ascending:false}).limit(200);
- if(error){status.textContent='โหลดประวัติไม่สำเร็จ: '+error.message;status.className='msg error';rows.innerHTML='<tr><td colspan="3">ไม่สามารถอ่านประวัติได้</td></tr>';return;}
- const events=data||[];
- status.textContent=events.length?'แสดง '+events.length+' รายการล่าสุด (สูงสุด 200 รายการ)':'สมาชิกคนนี้ยังไม่มีประวัติการใช้งานที่บันทึกไว้';
- rows.innerHTML=events.length?events.map(e=>'<tr><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+new Date(e.created_at).toLocaleString('th-TH')+'</td><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+esc(e.event_type||'—')+'</td><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+esc(e.page_path||'—')+'</td></tr>').join(''):'<tr><td colspan="3" style="padding:10px">ไม่มีข้อมูล</td></tr>';
+ const status=$('usage-message'), count=$('usage-count'), last=$('usage-last');
+ status.textContent='กำลังดึงสถิติการใช้งาน…';
+ const [countRes,lastRes]=await Promise.all([
+  supabase.from('usage_events').select('id',{count:'exact',head:true}).eq('user_id',memberId),
+  supabase.from('usage_events').select('created_at').eq('user_id',memberId).order('created_at',{ascending:false}).limit(1).maybeSingle()
+ ]);
+ if(countRes.error||lastRes.error){
+  const err=countRes.error||lastRes.error;
+  status.textContent='โหลดสถิติไม่สำเร็จ: '+err.message;status.className='msg error';
+  count.value='ไม่สามารถโหลดได้';last.value='ไม่สามารถโหลดได้';return;
+ }
+ count.value=String(countRes.count??0)+' ครั้ง';
+ last.value=lastRes.data?.created_at?new Date(lastRes.data.created_at).toLocaleString('th-TH'):'ยังไม่มีข้อมูล';
+ status.textContent='โหลดสถิติเรียบร้อย';
 }
+
 init();
