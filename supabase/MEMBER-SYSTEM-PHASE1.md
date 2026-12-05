@@ -4,7 +4,15 @@ Branch: feature/lifetime-ebook-membership
 ## Required manual database migration
 Review and run `supabase/migrations/202612050001_member_ebook_foundation.sql` in Supabase SQL Editor. It adds username/full_name, ebooks, lifetime member_ebooks grants, and admin-only audit data. It removes member SELECT of member_profiles. Service-role Edge Functions continue to access profiles.
 
-## Member session-check function\nDeploy:\n\n\`\`\`sh\nsupabase functions deploy member-session-check\n\`\`\`\nIt returns only role/status/force_password_change to the authenticated caller; profile fields remain admin-only.\n\n## Username sign-in function
+## Member session-check function
+Deploy:
+
+```sh
+supabase functions deploy member-session-check
+```
+It returns only role/status/force_password_change to the authenticated caller; profile fields remain admin-only.
+
+## Username sign-in function
 Deploy `username-login`:
 ```sh
 supabase functions deploy username-login
