@@ -1,29 +1,13 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 (() => {
-  const grid = document.getElementById('prompt-grid');
-  const pagination = document.getElementById('pagination');
-  const pageLabel = document.getElementById('page-label');
-  const totalPages = 10;
-  let currentPage = Math.min(totalPages, Math.max(1, Number(new URLSearchParams(location.search).get('page')) || 1));
-  // เพิ่มข้อมูลจริงในอาร์เรย์นี้เมื่อมีภาพและ Prompt พร้อมแล้ว โดยใช้เลข 1–100
-  const promptData = {};
-  function render() {
-    pageLabel.textContent = 'หน้า ' + currentPage;
-    grid.innerHTML = '';
-    const start = (currentPage - 1) * 10 + 1;
-    for (let id = start; id < start + 10; id++) {
-      const item = promptData[id];
-      const card = document.createElement(item ? 'a' : 'div');
-      card.className = 'prompt-card' + (item ? ' available' : '');
-      if (item) card.href = 'prompt.html?id=' + id;
-      const image = item && item.image ? '<img src="' + item.image + '" alt="' + (item.title || 'Prompt ' + id) + '" style="width:100%;height:100%;object-fit:cover">' : '<span class="thumb-symbol">✦</span>';
-      card.innerHTML = '<div class="thumb"><span class="thumb-number">' + String(id).padStart(3,'0') + '</span>' + image + '</div><div class="card-info"><b>' + (item ? (item.title || 'Prompt ' + String(id).padStart(3,'0')) : 'Prompt ' + String(id).padStart(3,'0')) + '</b><small>' + (item ? 'ดูรายละเอียด Prompt' : 'รอเพิ่มเนื้อหา') + '</small><span class="status">' + (item ? 'พร้อมใช้งาน ↗' : 'กำลังเพิ่ม') + '</span></div>';
-      grid.appendChild(card);
-    }
-    pagination.innerHTML = '';
-    const prev = document.createElement('button'); prev.className='page-btn'; prev.textContent='‹'; prev.setAttribute('aria-label','หน้าก่อน'); prev.disabled=currentPage===1; prev.onclick=()=>go(currentPage-1); pagination.appendChild(prev);
-    for(let p=1;p<=totalPages;p++){const b=document.createElement('button');b.className='page-btn'+(p===currentPage?' active':'');b.textContent=p;b.setAttribute('aria-label','หน้า '+p);if(p===currentPage)b.setAttribute('aria-current','page');b.onclick=()=>go(p);pagination.appendChild(b)}
-    const next=document.createElement('button');next.className='page-btn';next.textContent='›';next.setAttribute('aria-label','หน้าถัดไป');next.disabled=currentPage===totalPages;next.onclick=()=>go(currentPage+1);pagination.appendChild(next);
-  }
-  function go(page){currentPage=page;history.replaceState(null,'','?page='+page);render();window.scrollTo({top:0,behavior:'smooth'});}
-  render();
+ const supabase=createClient('https://mcrqkinuaoyycrolqcpc.supabase.co','sb_publishable_VgyaodaqNjjO2OtcJjGBuw_9mDKGeTH');
+ const grid=document.getElementById('prompt-grid'),pagination=document.getElementById('pagination'),pageLabel=document.getElementById('page-label');
+ const params=new URLSearchParams(location.search);let page=Math.max(1,Number(params.get('page'))||1),rows=[],loading=true;
+ const text=(r,keys,fallback='')=>{for(const k of keys)if(r[k]!=null&&String(r[k]).trim())return String(r[k]);return fallback};
+ function makeCard(row,index){const a=document.createElement('a');a.className='prompt-card available';a.href='prompt.html?id='+encodeURIComponent(row.id);const thumb=document.createElement('div');thumb.className='thumb';const num=document.createElement('span');num.className='thumb-number';num.textContent=String(index+1).padStart(3,'0');thumb.append(num);const src=text(row,['thumbnail_url','image_url','cover_url','image','thumbnail']);if(src){const img=document.createElement('img');img.src=src;img.alt=text(row,['title','title_th','name'],'Prompt');img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';thumb.append(img)}else{const sym=document.createElement('span');sym.className='thumb-symbol';sym.textContent='✦';thumb.append(sym)}const info=document.createElement('div');info.className='card-info';const title=document.createElement('b');title.textContent=text(row,['title_th','title','name','prompt_title'],'Prompt '+String(index+1).padStart(3,'0'));const sub=document.createElement('small');sub.textContent=text(row,['category','description','subtitle'],'Prompt พร้อมใช้งาน');const status=document.createElement('span');status.className='status';status.textContent='ดูรายละเอียด ↗';info.append(title,sub,status);a.append(thumb,info);return a}
+ function button(label,disabled,fn,active=false){const b=document.createElement('button');b.className='page-btn'+(active?' active':'');b.textContent=label;b.disabled=disabled;b.onclick=fn;return b}
+ function render(){grid.replaceChildren();const pageSize=10,total=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,total);pageLabel.textContent='หน้า '+page+' / '+total+' · '+rows.length+' Prompt';const subset=rows.slice((page-1)*pageSize,page*pageSize);if(!subset.length){const empty=document.createElement('div');empty.className='prompt-empty';empty.textContent=loading?'กำลังโหลดรายการ Prompt…':'ยังไม่มี Prompt ที่เผยแพร่และได้รับสิทธิ์ใน eBook นี้';grid.append(empty)}else subset.forEach((r,i)=>grid.append(makeCard(r,(page-1)*pageSize+i)));pagination.replaceChildren();pagination.append(button('‹',page===1,()=>go(page-1)));for(let p=1;p<=total;p++)pagination.append(button(String(p),false,()=>go(p),p===page));pagination.append(button('›',page===total,()=>go(page+1)))}
+ function go(p){page=p;history.replaceState(null,'','?page='+p);render();window.scrollTo({top:0,behavior:'smooth'})}
+ async function load(){render();try{const {data:{session},error:se}=await supabase.auth.getSession();if(se)throw se;if(!session)throw new Error('กรุณาเข้าสู่ระบบ');const {data:ebook,error:ee}=await supabase.from('ebooks').select('id,title').eq('slug','100-video-prompts').eq('is_published',true).maybeSingle();if(ee)throw ee;if(!ebook)throw new Error('ไม่พบ eBook ที่เผยแพร่');const {data,error}=await supabase.from('prompts').select('*').eq('ebook_id',ebook.id).eq('is_published',true).order('created_at',{ascending:true});if(error)throw error;rows=data||[];loading=false;render();}catch(e){loading=false;grid.replaceChildren();const box=document.createElement('div');box.className='prompt-empty';box.textContent='โหลดคลังไม่สำเร็จ: '+(e.message||'ตรวจสอบสิทธิ์สมาชิกและการตั้งค่า Supabase');grid.append(box);pagination.replaceChildren();console.error('Gallery query failed',e)}}
+ load();
 })();
