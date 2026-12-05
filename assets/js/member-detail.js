@@ -24,20 +24,17 @@ async function init(){
 }
 
 async function loadUsageHistory(){
- const status=$('usage-message'), count=$('usage-count'), last=$('usage-last');
- status.textContent='กำลังดึงสถิติการใช้งาน…';
- const [countRes,lastRes]=await Promise.all([
-  supabase.from('usage_events').select('id',{count:'exact',head:true}).eq('user_id',memberId),
-  supabase.from('usage_events').select('created_at').eq('user_id',memberId).order('created_at',{ascending:false}).limit(1).maybeSingle()
- ]);
- if(countRes.error||lastRes.error){
-  const err=countRes.error||lastRes.error;
-  status.textContent='โหลดสถิติไม่สำเร็จ: '+err.message;status.className='msg error';
-  count.value='ไม่สามารถโหลดได้';last.value='ไม่สามารถโหลดได้';return;
- }
- count.value=String(countRes.count??0)+' ครั้ง';
- last.value=lastRes.data?.created_at?new Date(lastRes.data.created_at).toLocaleString('th-TH'):'ยังไม่มีข้อมูล';
- status.textContent='โหลดสถิติเรียบร้อย';
+ const count=$('usage-count');
+ count.value='…';
+ try{
+  const {data:ebook,error:ee}=await supabase.from('ebooks').select('id').eq('slug','100-video-prompts').maybeSingle();
+  if(ee)throw ee;if(!ebook)throw new Error('ไม่พบ eBook');
+  const {data:grant,error:ge}=await supabase.from('member_ebooks').select('granted_at').eq('member_user_id',memberId).eq('ebook_id',ebook.id).maybeSingle();
+  if(ge)throw ge;if(!grant) {count.value='0';return;}
+  const {count:total,error}=await supabase.from('usage_events').select('id',{count:'exact',head:true}).eq('user_id',memberId).eq('event_type','page_view').gte('created_at',grant.granted_at);
+  if(error)throw error;
+  count.value=String(total??0);
+ }catch(e){count.value='—';console.error('Could not count ebook accesses',e);}
 }
 
 init();
