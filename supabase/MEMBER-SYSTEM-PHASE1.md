@@ -28,5 +28,11 @@ supabase functions deploy invite-member
 ## Important
 - This branch is not merged into main.
 - Database migration is not automatically applied by GitHub commits.
-- Test Admin login, member creation, username login, member-only content and RLS in a staging/test account before production.
-- This phase does not yet implement the member self-service username/password change screen or complete ebook assignment UI; do not claim those are live.
+- Deploy `grant-ebook` and `change-credentials` as well:
+```sh
+supabase functions deploy grant-ebook
+supabase functions deploy change-credentials
+```
+- Member credential-change page: `account-settings.html`; linked from the member library header. It requires the current password and supports changing username and/or password.
+- Admin eBook management is available in `admin.html`: create catalog entries and grant lifetime ownership by member username + eBook slug. Grants have no expiry and no revoke UI.
+- Test Admin login, member creation, username login, credential change, grant ownership, published content and RLS in a staging/test account before production.
