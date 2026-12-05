@@ -1,10 +1,16 @@
 # Membership phase 1 deployment notes
-Branch: feature/lifetime-ebook-membership
+Implemented in main (PR #1); follow-up dashboard repair branch: fix/auth-admin-ui-completion
 
 ## Required manual database migration
 1. Run the read-only `supabase/migrations/202612050000_schema_preflight.sql` in Supabase SQL Editor and inspect/export the result sets (existing columns, policies, helper functions, constraints/indexes and RLS flags). Confirm actual `public.prompts` fields include the migration's assumed `is_published` column and that `member_profiles` / helper-function definitions match assumptions. The preflight is diagnostic only and makes no changes.
 2. Resolve any schema mismatch before applying the migration; do not blindly run it against production.
 3. Review and run `supabase/migrations/202612050001_member_ebook_foundation.sql` in Supabase SQL Editor. It adds username/full_name, ebooks, lifetime member_ebooks grants, and admin-only audit data. It removes member SELECT of member_profiles. Service-role Edge Functions continue to access profiles.
+
+## Static pages included
+- `login.html` + `assets/js/auth.js`: username/password sign-in through the `username-login` Edge Function.
+- `reset-password.html` + `assets/js/reset-password.js`: email OTP verification and password reset.
+- `account-settings.html`: authenticated username/password change (requires old password).
+- `admin.html`: Admin-only dashboard, member provisioning, eBook catalog and lifetime grants. The dashboard's eBook and grant forms were added in the follow-up UI repair.
 
 ## Member session-check function
 Deploy:
@@ -30,7 +36,7 @@ supabase functions deploy invite-member
 ```
 
 ## Important
-- This branch is not merged into main.
+- The membership implementation was merged into `main` via PR #1. This does not deploy Supabase migrations or Edge Functions.
 - Database migration is not automatically applied by GitHub commits.
 - Deploy `grant-ebook` and `change-credentials` as well:
 ```sh
