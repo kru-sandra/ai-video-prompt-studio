@@ -35,4 +35,6 @@ supabase functions deploy change-credentials
 ```
 - Member credential-change page: `account-settings.html`; linked from the member library header. It requires the current password and supports changing username and/or password.
 - Admin eBook management is available in `admin.html`: create catalog entries and grant lifetime ownership by member username + eBook slug. Grants have no expiry and no revoke UI.
+- Assign each protected prompt row to its eBook using `prompts.ebook_id`; the migration adds this FK and replaces the old active-member-only prompt SELECT policy with a lifetime-grant check. Rows without ebook_id are hidden from members.
+- Do not store paid prompt content or downloadable assets in public GitHub Pages/static files: the repository/static site is public. Serve paid content from Supabase tables or private Storage with RLS and ownership checks.
 - Test Admin login, member creation, username login, credential change, grant ownership, published content and RLS in a staging/test account before production.
