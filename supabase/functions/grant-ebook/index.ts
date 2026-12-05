@@ -10,8 +10,8 @@ Deno.serve(async req=>{
  const admin=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:ap}=await admin.from("member_profiles").select("role,status").eq("user_id",u.user.id).maybeSingle();if(ap?.role!=="admin"||ap.status!=="active")return out({error:"Admin only"},403);
  let body:{username?:string;slug?:string};try{body=await req.json()}catch{return out({error:"Invalid JSON"},400)}
- const username=String(body.username||"").trim(),slug=String(body.slug||"").trim();
- const {data:m,error:me}=await admin.from("member_profiles").select("user_id,username,status").ilike("username",username).maybeSingle();if(me||!m)return out({error:"ไม่พบ Username สมาชิก"},404);if(m.status!=="active")return out({error:"สมาชิกไม่ได้อยู่สถานะ Active"},400);
+ const username=String(body.username||"").trim().toLowerCase(),slug=String(body.slug||"").trim();
+ const {data:m,error:me}=await admin.from("member_profiles").select("user_id,username,status").eq("username",username).maybeSingle();if(me||!m)return out({error:"ไม่พบ Username สมาชิก"},404);if(m.status!=="active")return out({error:"สมาชิกไม่ได้อยู่สถานะ Active"},400);
  const {data:e,error:ee}=await admin.from("ebooks").select("id,slug,title").eq("slug",slug).maybeSingle();if(ee||!e)return out({error:"ไม่พบ eBook slug นี้"},404);
  const {error:ins}=await admin.from("member_ebooks").insert({member_user_id:m.user_id,ebook_id:e.id,grant_source:"purchase"});if(ins?.code==="23505")return out({error:"สมาชิกมีสิทธิ์ eBook นี้อยู่แล้ว"},409);if(ins)return out({error:"บันทึกสิทธิ์ไม่สำเร็จ"},500);
  await admin.from("member_audit_events").insert({actor_user_id:u.user.id,subject_user_id:m.user_id,event_type:"lifetime_ebook_granted",details:{ebook_id:e.id,slug:e.slug,title:e.title}});
