@@ -19,14 +19,15 @@ Deno.serve(async req=>{
  const {data:p,error:pe}=await admin.from("member_profiles").select("email,username,role,status").eq("user_id",u.user.id).maybeSingle();
  if(pe||!p||p.status!=="active")return out({error:"บัญชีไม่พร้อมใช้งาน"},403);
  const verify=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
- const {error:ve}=await verify.auth.signInWithPassword({email:p.email,password:old});
+ const {error:ve}=await verify.auth.signInWithPassword({email:u.user.email||p.email,password:old});
  if(ve)return out({error:"รหัสผ่านเดิมไม่ถูกต้อง"},401);
  if(newUsername&&newUsername.toLowerCase()!==String(p.username||"").toLowerCase()){
   const {data:taken,error:te}=await admin.from("member_profiles").select("user_id").eq("username",newUsername).neq("user_id",u.user.id).maybeSingle();
   if(te)return out({error:"ตรวจสอบ Username ไม่สำเร็จ"},500);if(taken)return out({error:"Username นี้ถูกใช้แล้ว"},409);
  }
- if(newPassword){const {error:up}=await admin.auth.admin.updateUserById(u.user.id,{password:newPassword});if(up)return out({error:"เปลี่ยน Password ไม่สำเร็จ"},500);}
- if(newUsername&&newUsername.toLowerCase()!==String(p.username||"").toLowerCase()){const {error:up}=await admin.from("member_profiles").update({username:newUsername}).eq("user_id",u.user.id);if(up)return out({error:"เปลี่ยน Username ไม่สำเร็จ"},500);}
+ const usernameChanged=!!newUsername&&newUsername!==String(p.username||"").toLowerCase();
+ if(usernameChanged){const {error:up}=await admin.from("member_profiles").update({username:newUsername}).eq("user_id",u.user.id);if(up)return out({error:up.code==="23505"?"Username นี้ถูกใช้แล้ว":"เปลี่ยน Username ไม่สำเร็จ",},up.code==="23505"?409:500);}
+ if(newPassword){const {error:up}=await admin.auth.admin.updateUserById(u.user.id,{password:newPassword});if(up){if(usernameChanged)await admin.from("member_profiles").update({username:p.username}).eq("user_id",u.user.id);return out({error:"เปลี่ยน Password ไม่สำเร็จ; คืน Username เดิมแล้ว"},500);}}
  await admin.from("member_audit_events").insert({actor_user_id:u.user.id,subject_user_id:u.user.id,event_type:"credentials_changed",details:{username_changed:!!newUsername,password_changed:!!newPassword}});
  return out({ok:true,message:"อัปเดตข้อมูลเข้าสู่ระบบสำเร็จ"});
 });
