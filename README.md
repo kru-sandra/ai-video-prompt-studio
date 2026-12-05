@@ -2,7 +2,7 @@
 
 คลัง eBook Prompt สำหรับสร้างวิดีโอด้วย **Gemini เท่านั้น** ออกแบบ Mobile-first
 
-## โครงสร้าง
+## Authentication / Membership UI (code committed; backend deployment required)\n- `login.html` — username/password login\n- `reset-password.html` — email OTP password reset\n- `account-settings.html` — change username/password\n- `admin.html` — member administration, eBook catalog and lifetime grants\n\n## โครงสร้าง
 - `index.html` — หน้าแรก / ปก eBook
 - `gallery.html` — คลัง Prompt แบ่ง 10 หน้า หน้าละ 10 รายการ (รวม 100 ช่อง)
 - `prompt.html` — แม่แบบหน้ารายละเอียด พร้อมส่วน Prompt ภาษาไทยและภาษาอังกฤษ
