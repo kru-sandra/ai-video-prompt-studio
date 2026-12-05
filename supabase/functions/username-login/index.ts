@@ -20,5 +20,7 @@ Deno.serve(async req=>{
  const auth=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data,error}=await auth.auth.signInWithPassword({email:p.email,password});
  if(error||!data.session)return out({error:"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"},401);
+ // Record successful sign-ins server-side for Admin activity analytics.
+ await admin.from("member_audit_events").insert({actor_user_id:data.user.id,subject_user_id:data.user.id,event_type:"member_login",details:{method:"username"}});
  return out({session:data.session,role:p.role,force_password_change:p.force_password_change});
 });
