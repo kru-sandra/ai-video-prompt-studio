@@ -10,59 +10,43 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   const respond = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-
   if (req.method !== "POST") return respond({ error: "Method not allowed" }, 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-  const serviceRoleKey = Deno.env.get("APP_SERVICE_ROLE_KEY");
-  if (!serviceRoleKey) return respond({ error: "Server is not configured: APP_SERVICE_ROLE_KEY is missing" }, 500);
+  const serviceKey = Deno.env.get("APP_SERVICE_ROLE_KEY");
+  if (!serviceKey) return respond({ error: "Server configuration missing APP_SERVICE_ROLE_KEY" }, 500);
 
-  const authHeader = req.headers.get("Authorization");
-  if (!authHeader?.startsWith("Bearer ")) return respond({ error: "กรุณาเข้าสู่ระบบ Admin" }, 401);
-  const token = authHeader.slice(7);
+  const auth = req.headers.get("Authorization");
+  if (!auth?.startsWith("Bearer ")) return respond({ error: "กรุณาเข้าสู่ระบบ Admin" }, 401);
+  const token = auth.slice(7);
+  const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: authData, error: authError } = await userClient.auth.getUser(token);
+  if (authError || !authData.user) return respond({ error: "Session ไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่" }, 401);
 
-  const userClient = createClient(supabaseUrl, anonKey, {
-    global: { headers: { Authorization: `Bearer ${token}` } },
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { data: userData, error: userError } = await userClient.auth.getUser(token);
-  if (userError || !userData.user) return respond({ error: "Session ไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่" }, 401);
-
-  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { data: adminProfile, error: adminError } = await adminClient
-    .from("member_profiles").select("role,status")
-    .eq("user_id", userData.user.id).maybeSingle();
-  if (adminError || adminProfile?.role !== "admin" || adminProfile?.status !== "active") {
-    return respond({
-      error: "ไม่มีสิทธิ์ดำเนินการ เฉพาะ Admin ที่ใช้งานได้เท่านั้น",
-      detail: adminError?.message || "ไม่พบโปรไฟล์ Admin ที่ตรงกับบัญชีที่เข้าสู่ระบบ หรือสถานะ/role ไม่ถูกต้อง",
-      diagnostic: { authUserId: userData.user.id, profileFound: !!adminProfile, role: adminProfile?.role ?? null, status: adminProfile?.status ?? null },
-    }, 403);
+  const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: profile, error: profileCheck } = await admin.from("member_profiles").select("role,status").eq("user_id", authData.user.id).maybeSingle();
+  if (profileCheck || profile?.role !== "admin" || profile?.status !== "active") {
+    return respond({ error: "ไม่มีสิทธิ์ เฉพาะ Admin active เท่านั้น", detail: profileCheck?.message }, 403);
   }
 
-  let body: { email?: string };
-  try { body = await req.json(); } catch { return respond({ error: "ข้อมูลคำขอไม่ถูกต้อง" }, 400); }
+  let body: { email?: string; password?: string };
+  try { body = await req.json(); } catch { return respond({ error: "JSON request ไม่ถูกต้อง" }, 400); }
   const email = String(body.email || "").trim().toLowerCase();
+  const password = String(body.password || "");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return respond({ error: "กรุณากรอกอีเมลให้ถูกต้อง" }, 400);
-  if (email === userData.user.email?.toLowerCase()) return respond({ error: "อีเมลนี้เป็นบัญชี Admin อยู่แล้ว" }, 400);
+  if (email === authData.user.email?.toLowerCase()) return respond({ error: "อีเมลนี้เป็นบัญชี Admin อยู่แล้ว" }, 400);
+  if (password.length < 10) return respond({ error: "รหัสผ่านเริ่มต้นต้องมีอย่างน้อย 10 ตัวอักษร" }, 400);
 
-  const redirectTo = "https://kru-sandra.github.io/ai-video-prompt-studio/reset-password.html";
-  const { data: invited, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(email, { redirectTo });
-  if (inviteError || !invited.user) {
-    return respond({ error: inviteError?.message || "ส่งคำเชิญไม่สำเร็จ" }, 400);
-  }
+  const { data: created, error: createError } = await admin.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { provisioned_by: "admin" } });
+  if (createError || !created.user) return respond({ error: createError?.message || "สร้างบัญชีไม่สำเร็จ" }, 400);
 
-  const { error: profileError } = await adminClient.from("member_profiles").upsert({
-    user_id: invited.user.id, email, role: "member", status: "active", force_password_change: false,
+  const { error: upsertError } = await admin.from("member_profiles").upsert({
+    user_id: created.user.id, email, role: "member", status: "active", force_password_change: true,
   }, { onConflict: "user_id" });
-
-  if (profileError) {
-    await adminClient.auth.admin.deleteUser(invited.user.id);
-    return respond({ error: "สร้างบัญชีได้ แต่บันทึกสิทธิ์สมาชิกไม่สำเร็จ: " + profileError.message }, 500);
+  if (upsertError) {
+    await admin.auth.admin.deleteUser(created.user.id);
+    return respond({ error: "สร้าง Auth user แล้วแต่บันทึกโปรไฟล์ไม่สำเร็จ: " + upsertError.message }, 500);
   }
-
-  return respond({ ok: true, email, message: "ส่งคำเชิญไปยัง " + email + " แล้ว" });
+  return respond({ ok: true, email, message: "สร้างบัญชีสมาชิกแล้ว กรุณาส่งข้อมูลเข้าสู่ระบบให้ลูกค้าผ่านช่องทางที่ปลอดภัย" });
 });
