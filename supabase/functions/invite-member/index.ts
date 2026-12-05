@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
   if (createError || !created.user) return respond({ error: createError?.message || "สร้างบัญชีไม่สำเร็จ" }, 400);
 
   const { error: upsertError } = await admin.from("member_profiles").upsert({
-    user_id: created.user.id, email, role: "member", status: "active", force_password_change: true,
+    user_id: created.user.id, email, role: "member", status: "active", force_password_change: false,
   }, { onConflict: "user_id" });
   if (upsertError) {
     await admin.auth.admin.deleteUser(created.user.id);
