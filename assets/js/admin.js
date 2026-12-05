@@ -33,18 +33,19 @@ load();
 $('invite-form').addEventListener('submit',async(event)=>{
  event.preventDefault();
  const email=$('invite-email').value.trim();
+ const password=$('invite-password').value;
  const button=$('invite-submit'), output=$('invite-message');
- button.disabled=true;output.textContent='กำลังส่งคำเชิญ...';output.className='dash-message';
+ button.disabled=true;output.textContent='กำลังสร้างบัญชีสมาชิก...';output.className='dash-message';
  try{
-  const {data,error}=await supabase.functions.invoke('invite-member',{body:{email}});
+  const {data,error}=await supabase.functions.invoke('invite-member',{body:{email,password}});
   if(error){
-   let detail=error.message||'ส่งคำเชิญไม่สำเร็จ';
+   let detail=error.message||'สร้างบัญชีไม่สำเร็จ';
    try{const payload=await error.context.json();detail=payload.detail||payload.error||detail;}catch{}
    throw new Error(detail);
   }
   if(data?.error) throw new Error(data.error);
-  output.textContent=data.message||'ส่งคำเชิญแล้ว';output.className='dash-message';
-  $('invite-email').value='';
+  output.textContent=data.message||'สร้างบัญชีสมาชิกแล้ว';output.className='dash-message';
+  $('invite-email').value='';$('invite-password').value='';
   await load();
  }catch(error){output.textContent=error.message;output.className='dash-message error';}
  finally{button.disabled=false;}
