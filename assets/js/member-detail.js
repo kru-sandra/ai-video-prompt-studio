@@ -13,6 +13,7 @@ async function init(){
  $('username').value=profile.username||'';$('full-name').value=profile.full_name||'';$('email').value=profile.email||'';
  $('role').value=profile.role||'';$('status').value=profile.status||'';$('created').value=profile.created_at?new Date(profile.created_at).toLocaleString('th-TH'):'—';
  $('profile-form').hidden=false;msg('โหลดข้อมูลสมาชิกแล้ว');
+ await loadUsageHistory();
  $('profile-form').addEventListener('submit',async ev=>{
   ev.preventDefault();const btn=$('save');btn.disabled=true;msg('กำลังบันทึก...');
   const patch={username:$('username').value.trim(),full_name:$('full-name').value.trim(),email:$('email').value.trim()};
@@ -20,5 +21,15 @@ async function init(){
   if(error){msg('บันทึกไม่สำเร็จ: '+error.message,true);}else msg('บันทึกข้อมูลสมาชิกเรียบร้อย');
   btn.disabled=false;
  });
+}
+
+async function loadUsageHistory(){
+ const status=$('history-message'), rows=$('history-rows');
+ status.textContent='กำลังโหลดประวัติการใช้งาน…';
+ const {data,error}=await supabase.from('usage_events').select('user_id,event_type,page_path,created_at').eq('user_id',memberId).order('created_at',{ascending:false}).limit(200);
+ if(error){status.textContent='โหลดประวัติไม่สำเร็จ: '+error.message;status.className='msg error';rows.innerHTML='<tr><td colspan="3">ไม่สามารถอ่านประวัติได้</td></tr>';return;}
+ const events=data||[];
+ status.textContent=events.length?'แสดง '+events.length+' รายการล่าสุด (สูงสุด 200 รายการ)':'สมาชิกคนนี้ยังไม่มีประวัติการใช้งานที่บันทึกไว้';
+ rows.innerHTML=events.length?events.map(e=>'<tr><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+new Date(e.created_at).toLocaleString('th-TH')+'</td><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+esc(e.event_type||'—')+'</td><td style="padding:10px;border-bottom:1px solid #e8dfd5">'+esc(e.page_path||'—')+'</td></tr>').join(''):'<tr><td colspan="3" style="padding:10px">ไม่มีข้อมูล</td></tr>';
 }
 init();
