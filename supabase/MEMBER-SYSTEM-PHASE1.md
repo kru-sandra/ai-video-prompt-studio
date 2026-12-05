@@ -13,7 +13,7 @@ supabase functions deploy member-session-check
 It returns only role/status/force_password_change to the authenticated caller; profile fields remain admin-only.
 
 ## Username sign-in function
-Apply migration `202612050002_login_rate_limit.sql` first; it installs a service-role-only atomic limiter (8 attempts per 60 seconds per hashed IP+username key). The Edge Function fails closed if the limiter RPC is unavailable.\n\nDeploy `username-login`:
+Apply migration `202612050002_login_rate_limit.sql` first; it installs a service-role-only atomic limiter (8 attempts per 60 seconds per hashed normalized-username key (global per username; does not rely on spoofable forwarded-IP headers)). The Edge Function fails closed if the limiter RPC is unavailable.\n\nDeploy `username-login`:
 ```sh
 supabase functions deploy username-login
 ```
@@ -43,7 +43,7 @@ supabase functions deploy change-credentials
 - [ ] Run migrations in order in a staging project; verify they complete without errors.
 - [ ] Admin can create member; duplicate username/email is rejected and no orphan Auth user remains.
 - [ ] Member login succeeds with correct username/password; incorrect credentials return generic error.
-- [ ] Repeated bad logins for same IP+username: attempts 1-8 respond generic auth failure; next request within 60s responds HTTP 429; after window reset attempts are allowed.
+- [ ] Repeated bad logins for same normalized username: attempts 1-8 respond generic auth failure; next request within 60s responds HTTP 429; after window reset attempts are allowed. Verify this shared per-username throttle and assess brief targeted lockout/DoS trade-off.
 - [ ] Different username/IP buckets do not unexpectedly block each other; verify forwarded-IP headers are trustworthy in deployed gateway.
 - [ ] Member A with lifetime grant reads assigned ebook prompts; Member B without grant cannot select them via REST; unauthenticated/anon cannot read them; Admin can read/manage.
 - [ ] Existing prompt SELECT policies are removed and replaced by one ownership policy; verify other pages/query paths still behave correctly.
