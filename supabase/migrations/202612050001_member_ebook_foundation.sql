@@ -20,6 +20,16 @@ create table if not exists public.ebooks (
 alter table public.prompts
   add column if not exists ebook_id bigint references public.ebooks(id) on delete restrict;
 
+insert into public.ebooks (slug,title,is_published)
+values ('100-video-prompts','100 VIDEO PROMPTS',true)
+on conflict (slug) do update set title=excluded.title, is_published=true;
+
+alter table public.prompts
+  alter column ebook_id drop not null;
+update public.prompts
+set ebook_id=(select id from public.ebooks where slug='100-video-prompts')
+where ebook_id is null;
+
 create table if not exists public.member_ebooks (
   member_user_id uuid not null references auth.users(id) on delete cascade,
   ebook_id bigint not null references public.ebooks(id) on delete restrict,
