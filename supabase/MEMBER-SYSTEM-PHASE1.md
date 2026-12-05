@@ -2,7 +2,9 @@
 Branch: feature/lifetime-ebook-membership
 
 ## Required manual database migration
-Review and run `supabase/migrations/202612050001_member_ebook_foundation.sql` in Supabase SQL Editor. It adds username/full_name, ebooks, lifetime member_ebooks grants, and admin-only audit data. It removes member SELECT of member_profiles. Service-role Edge Functions continue to access profiles.
+1. Run the read-only `supabase/migrations/202612050000_schema_preflight.sql` in Supabase SQL Editor and inspect/export the result sets (existing columns, policies, helper functions, constraints/indexes and RLS flags). Confirm actual `public.prompts` fields include the migration's assumed `is_published` column and that `member_profiles` / helper-function definitions match assumptions. The preflight is diagnostic only and makes no changes.
+2. Resolve any schema mismatch before applying the migration; do not blindly run it against production.
+3. Review and run `supabase/migrations/202612050001_member_ebook_foundation.sql` in Supabase SQL Editor. It adds username/full_name, ebooks, lifetime member_ebooks grants, and admin-only audit data. It removes member SELECT of member_profiles. Service-role Edge Functions continue to access profiles.
 
 ## Member session-check function
 Deploy:
