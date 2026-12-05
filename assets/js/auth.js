@@ -7,7 +7,7 @@ form.addEventListener('submit',async event=>{
  const username=document.getElementById('username').value.trim(),password=document.getElementById('password').value;
  try{
   const {data,error}=await supabase.functions.invoke('username-login',{body:{username,password}});
-  if(error){let detail=error.message;try{const p=await error.context.json();detail=p.error||detail}catch{}throw new Error(detail)}
+  if(error){let detail=error.message;try{const p=await error.context.json();detail=(p.error||detail)+(p.diagnostic?' [รหัสตรวจสอบ: '+p.diagnostic+']':'')}catch{}throw new Error(detail)}
   if(!data?.session)throw new Error(data?.error||'เข้าสู่ระบบไม่สำเร็จ');
   const {error:setError}=await supabase.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
   if(setError)throw setError;
