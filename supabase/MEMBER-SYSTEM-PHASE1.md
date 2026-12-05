@@ -41,7 +41,7 @@ supabase functions deploy change-credentials
 - Admin eBook management is available in `admin.html`: create catalog entries and grant lifetime ownership by member username + eBook slug. Grants have no expiry and no revoke UI.
 - Assign each protected prompt row to its eBook using `prompts.ebook_id`; the migration adds this FK and replaces the old active-member-only prompt SELECT policy with a lifetime-grant check. Rows without ebook_id are hidden from members.
 - Do not store paid prompt content or downloadable assets in public GitHub Pages/static files: the repository/static site is public. Serve paid content from Supabase tables or private Storage with RLS and ownership checks.
-- The current `assets/js/gallery.js` has an empty `promptData` object and `assets/js/detail.js` only renders placeholders; the UI is not yet wired to query protected prompt rows from Supabase. Do not treat the library as content-ready until the gallery/detail pages are implemented against the actual `prompts` schema and verified with member-grant RLS.
+- Gallery (`assets/js/gallery.js`) and detail (`assets/js/detail.js`) now query the Supabase `prompts` table under RLS, filter published rows assigned to the lifetime eBook, and render/copy Thai and English prompt fields when present. The frontend supports common column aliases; validate against actual live schema/content before release.
 - Test Admin login, member creation, username login, credential change, grant ownership, published content and RLS in a staging/test account before production.
 
 ## Manual QA / release checklist (not yet run against hosted Supabase)
@@ -55,4 +55,4 @@ supabase functions deploy change-credentials
 - [ ] Profile/audit data is inaccessible to member; own grant row may be read only as permitted by RLS.
 - [ ] Change credentials requires current password; duplicate username rejected; old password no longer works after password change.
 - [ ] Verify paid prompt text/images are not bundled in public GitHub Pages assets.
-- [ ] Implement and test gallery/detail Supabase reads (currently placeholders only) with granted and ungranted test accounts.
+- [ ] Validate gallery/detail column mapping against live prompt rows and test reads with granted and ungranted test accounts.
