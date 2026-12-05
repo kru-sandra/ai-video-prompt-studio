@@ -53,11 +53,17 @@ alter table public.member_ebooks enable row level security;
 alter table public.member_audit_events enable row level security;
 
 -- Secure prompt rows: no member prompt access without lifetime grant for the owning eBook.
-do $ declare pol record; begin
-  for pol in select policyname from pg_policies where schemaname='public' and tablename='prompts' and cmd='SELECT' loop
+do $
+declare pol record;
+begin
+  for pol in
+    select policyname from pg_policies
+    where schemaname='public' and tablename='prompts' and cmd='SELECT'
+  loop
     execute format('drop policy if exists %I on public.prompts',pol.policyname);
   end loop;
-end $;
+end;
+$;
 create policy "Purchased members and Admins read prompts"
   on public.prompts for select to authenticated
   using (
