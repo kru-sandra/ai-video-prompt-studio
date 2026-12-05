@@ -14,7 +14,7 @@ async function load(){
  message('กำลังโหลดข้อมูล...');
  const user=await guard();if(!user)return;
  const [membersRes,eventsRes]=await Promise.all([
-  supabase.from('member_profiles').select('email,username,full_name,role,status,created_at').order('created_at',{ascending:false}),
+  supabase.from('member_profiles').select('user_id,email,username,full_name,role,status,created_at').order('created_at',{ascending:false}),
   supabase.from('usage_events').select('user_id,event_type,page_path,created_at').order('created_at',{ascending:false}).limit(100)
  ]);
  if(membersRes.error||eventsRes.error){message('อ่านข้อมูลไม่สำเร็จ: '+(membersRes.error?.message||eventsRes.error?.message),true);return;}
@@ -22,7 +22,7 @@ async function load(){
  $('total-members').textContent=members.length;
  $('active-members').textContent=members.filter(x=>x.status==='active').length;
  $('unique-users').textContent=new Set(events.map(x=>x.user_id)).size;
- $('members').innerHTML=members.length?members.map(x=>'<tr><td>'+escapeHtml(x.username||'—')+'</td><td>'+escapeHtml(x.full_name||'—')+'</td><td>'+escapeHtml(x.email||'—')+'</td><td>'+escapeHtml(x.role)+'</td><td class="'+(x.status==='active'?'status-active':'status-suspended')+'">'+escapeHtml(x.status)+'</td><td>'+new Date(x.created_at).toLocaleDateString('th-TH')+'</td></tr>').join(''):'<tr><td colspan="6">ยังไม่มีสมาชิก</td></tr>';
+ $('members').innerHTML=members.length?members.map(x=>'<tr><td>'+escapeHtml(x.username||'—')+'</td><td>'+escapeHtml(x.full_name||'—')+'</td><td>'+escapeHtml(x.email||'—')+'</td><td>'+escapeHtml(x.role)+'</td><td class="'+(x.status==='active'?'status-active':'status-suspended')+'">'+escapeHtml(x.status)+'</td><td>'+new Date(x.created_at).toLocaleDateString('th-TH')+'</td><td><a class="secondary-btn" href="member-detail.html?user_id='+encodeURIComponent(x.user_id)+'">ดู / แก้ไข</a></td></tr>').join(''):'<tr><td colspan="6">ยังไม่มีสมาชิก</td></tr>';
  $('events').innerHTML=events.length?events.map(x=>'<tr><td>'+new Date(x.created_at).toLocaleString('th-TH')+'</td><td>'+escapeHtml(x.event_type)+'</td><td>'+escapeHtml(x.page_path||'—')+'</td></tr>').join(''):'<tr><td colspan="3">ยังไม่มีบันทึกการใช้งาน</td></tr>';
  message('อัปเดตข้อมูลล่าสุดแล้ว');
 }
