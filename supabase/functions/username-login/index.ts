@@ -22,10 +22,12 @@ Deno.serve(async req => {
 
   const url = Deno.env.get("SUPABASE_URL");
   const anon = Deno.env.get("SUPABASE_ANON_KEY");
-  const key = Deno.env.get("APP_SERVICE_ROLE_KEY");
+  // Prefer Supabase standard service-role env; keep the legacy project secret name as fallback.
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("APP_SERVICE_ROLE_KEY");
   if (!url || !anon || !key) {
     console.error("username-login configuration missing", {
       url: !!url, anon: !!anon, serviceRole: !!key,
+      serviceRoleEnv: !!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ? "SUPABASE_SERVICE_ROLE_KEY" : (!!Deno.env.get("APP_SERVICE_ROLE_KEY") ? "APP_SERVICE_ROLE_KEY" : "missing"),
     });
     return out({ error: "Server configuration missing", diagnostic: "SERVER_CONFIG_MISSING" }, 500);
   }
