@@ -10,7 +10,7 @@ Deno.serve(async req=>{
  const token=bearer.slice(7),userClient=createClient(url,anon,{global:{headers:{Authorization:"Bearer "+token}},auth:{persistSession:false,autoRefreshToken:false}});
  const {data:u,error:ue}=await userClient.auth.getUser(token);if(ue||!u.user)return out({error:"Invalid session"},401);
  let body:{old_password?:string;new_username?:string;new_password?:string;confirm_password?:string};try{body=await req.json()}catch{return out({error:"Invalid JSON"},400)}
- const old=String(body.old_password||""),newUsername=String(body.new_username||"").trim(),newPassword=String(body.new_password||"");
+ const old=String(body.old_password||""),newUsername=String(body.new_username||"").trim().toLowerCase(),newPassword=String(body.new_password||"");
  if(!old)return out({error:"กรุณายืนยันรหัสผ่านเดิม"},400);
  if(!newUsername&&!newPassword)return out({error:"กรุณาระบุ Username หรือ Password ใหม่"},400);
  if(newUsername&&!/^[a-zA-Z0-9._-]{3,32}$/.test(newUsername))return out({error:"Username ต้องยาว 3-32 ตัว ใช้ a-z, 0-9, จุด ขีด หรือ underscore"},400);
@@ -22,7 +22,7 @@ Deno.serve(async req=>{
  const {error:ve}=await verify.auth.signInWithPassword({email:p.email,password:old});
  if(ve)return out({error:"รหัสผ่านเดิมไม่ถูกต้อง"},401);
  if(newUsername&&newUsername.toLowerCase()!==String(p.username||"").toLowerCase()){
-  const {data:taken,error:te}=await admin.from("member_profiles").select("user_id").ilike("username",newUsername).neq("user_id",u.user.id).maybeSingle();
+  const {data:taken,error:te}=await admin.from("member_profiles").select("user_id").eq("username",newUsername).neq("user_id",u.user.id).maybeSingle();
   if(te)return out({error:"ตรวจสอบ Username ไม่สำเร็จ"},500);if(taken)return out({error:"Username นี้ถูกใช้แล้ว"},409);
  }
  if(newPassword){const {error:up}=await admin.auth.admin.updateUserById(u.user.id,{password:newPassword});if(up)return out({error:"เปลี่ยน Password ไม่สำเร็จ"},500);}
