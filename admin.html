@@ -18,7 +18,7 @@
 <section class="stats">
 <div class="stat"><small>สมาชิกทั้งหมด</small><strong id="total-members">—</strong></div>
 <div class="stat"><small>สมาชิกที่ใช้งานได้</small><strong id="active-members">—</strong></div>
-<div class="stat"><small>ผู้ใช้งานที่มีบันทึกกิจกรรม</small><strong id="unique-users">—</strong></div>
+<div class="stat"><small>ผู้ใช้งานไม่ซ้ำ (100 กิจกรรมล่าสุด)</small><strong id="unique-users">—</strong></div>
 </section>
 <section class="panel"><h2>เชิญสมาชิกใหม่</h2><form id="invite-form" class="invite-form"><input id="invite-full-name" type="text" required placeholder="ชื่อ-นามสกุลลูกค้า" autocomplete="name"><input id="invite-username" type="text" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._-]{3,32}" placeholder="Username (3-32 ตัว)"><input id="invite-email" type="email" required placeholder="อีเมลสำหรับ Auth/กู้บัญชี" autocomplete="email"><input id="invite-password" type="password" required minlength="10" placeholder="ตั้งรหัสผ่านเริ่มต้น (อย่างน้อย 10 ตัว)" autocomplete="new-password"><button id="invite-submit" type="submit">สร้างบัญชีสมาชิก</button></form><p class="hint">Admin สร้าง Username, ชื่อลูกค้า และรหัสผ่านเริ่มต้นเอง อีเมลใช้เป็นบัญชี Auth/กู้บัญชี ระบบไม่ส่งอีเมล ลูกค้าจะได้รับ Username/Password จาก Admin โดยตรง</p><p id="invite-message" class="dash-message" role="status" aria-live="polite"></p></section>
 <section class="panel"><h2>สมาชิก</h2><div class="table-wrap"><table><thead><tr><th>Username</th><th>ชื่อลูกค้า</th><th>อีเมล</th><th>สิทธิ์</th><th>สถานะ</th><th>วันที่สร้างบัญชี</th></tr></thead><tbody id="members"><tr><td colspan="6">กำลังโหลด...</td></tr></tbody></table></div></section>
