@@ -33,6 +33,8 @@ load();
 $('invite-form').addEventListener('submit',async(event)=>{
  event.preventDefault();
  const email=$('invite-email').value.trim();
+ const username=$('invite-username').value.trim();
+ const full_name=$('invite-full-name').value.trim();
  const password=$('invite-password').value;
  const button=$('invite-submit'), output=$('invite-message');
  button.disabled=true;output.textContent='กำลังสร้างบัญชีสมาชิก...';output.className='dash-message';
