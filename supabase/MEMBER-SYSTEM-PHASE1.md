@@ -13,7 +13,9 @@ supabase functions deploy member-session-check
 It returns only role/status/force_password_change to the authenticated caller; profile fields remain admin-only.
 
 ## Username sign-in function
-Apply migration `202612050002_login_rate_limit.sql` first; it installs a service-role-only atomic limiter (8 attempts per 60 seconds per hashed normalized-username key (global per username; does not rely on spoofable forwarded-IP headers)). The Edge Function fails closed if the limiter RPC is unavailable.\n\nDeploy `username-login`:
+Apply migration `202612050002_login_rate_limit.sql` first; it installs a service-role-only atomic limiter (8 attempts per 60 seconds per hashed normalized-username key (global per username; does not rely on spoofable forwarded-IP headers)). The Edge Function fails closed if the limiter RPC is unavailable.
+
+Deploy `username-login`:
 ```sh
 supabase functions deploy username-login
 ```
