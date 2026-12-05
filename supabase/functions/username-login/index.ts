@@ -10,7 +10,8 @@ Deno.serve(async req=>{
  const username=String(body.username||"").trim().toLowerCase(),password=String(body.password||"");
  if(!/^[a-z0-9._-]{3,32}$/.test(username)||!password)return out({error:"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"},400);
  const admin=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
- const ip=req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown",keyHash=await hash(ip+"|"+username);
+ // Avoid trusting client-spoofable forwarded-IP headers. Apply the atomic throttle to the normalized username key.
+ const keyHash=await hash("username|"+username);
  const {data:allowed,error:limErr}=await admin.rpc("member_login_rate_limit",{p_key:keyHash,p_max_attempts:8,p_window_seconds:60});
  if(limErr)return out({error:"ระบบตรวจสอบความถี่ไม่พร้อม กรุณาลองภายหลัง"},503);
  if(allowed!==true)return out({error:"พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ 1 นาที"},429);
