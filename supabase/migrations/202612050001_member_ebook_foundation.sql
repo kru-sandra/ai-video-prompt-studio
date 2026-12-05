@@ -17,6 +17,9 @@ create table if not exists public.ebooks (
   created_at timestamptz not null default now()
 );
 
+alter table public.prompts
+  add column if not exists ebook_id bigint references public.ebooks(id) on delete restrict;
+
 create table if not exists public.member_ebooks (
   member_user_id uuid not null references auth.users(id) on delete cascade,
   ebook_id bigint not null references public.ebooks(id) on delete restrict,
@@ -38,6 +41,25 @@ alter table public.member_profiles enable row level security;
 alter table public.ebooks enable row level security;
 alter table public.member_ebooks enable row level security;
 alter table public.member_audit_events enable row level security;
+
+-- Secure prompt rows: no member prompt access without lifetime grant for the owning eBook.
+drop policy if exists "Active members view published prompts" on public.prompts;
+drop policy if exists "Purchased members and Admins read prompts" on public.prompts;
+create policy "Purchased members and Admins read prompts"
+  on public.prompts for select to authenticated
+  using (
+    public.is_admin()
+    or (
+      is_published = true
+      and public.is_active_member()
+      and ebook_id is not null
+      and exists (
+        select 1 from public.member_ebooks me
+        where me.ebook_id = prompts.ebook_id
+          and me.member_user_id = (select auth.uid())
+      )
+    )
+  );
 
 -- Do not expose profile data to members; Admin-only read via existing helper.
 drop policy if exists "Members view own profile" on public.member_profiles;
