@@ -18,5 +18,5 @@ form.addEventListener('submit',async event=>{
   const next=new URLSearchParams(location.search).get('next')||'contents.html';
   const allowed=/^(contents|gallery|lessons|prompt)\.html(?:\?.*)?$/;
   location.replace(data.role==='admin'?'admin.html':(allowed.test(next)?next:'contents.html'));
- }catch(err){show('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง หรือระบบ Login ยังไม่ได้ Deploy','error');button.disabled=false;console.error(err)}
+ }catch(err){const detail=String(err?.message||err||'เข้าสู่ระบบไม่สำเร็จ');show(detail,'error');button.disabled=false;console.error('Login diagnostic:',err)}
 });
