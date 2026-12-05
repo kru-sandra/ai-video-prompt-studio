@@ -42,9 +42,9 @@ supabase functions deploy change-credentials
 ## Manual QA / release checklist (not yet run against hosted Supabase)
 - [ ] Run migrations in order in a staging project; verify they complete without errors.
 - [ ] Admin can create member; duplicate username/email is rejected and no orphan Auth user remains.
-- [ ] Member login succeeds with correct username/password; incorrect credentials return generic error.
+- [ ] Member login succeeds with correct username/password; incorrect credentials return generic error. Successful sign-ins create `member_login` audit events for Admin activity reporting.
 - [ ] Repeated bad logins for same normalized username: attempts 1-8 respond generic auth failure; next request within 60s responds HTTP 429; after window reset attempts are allowed. Verify this shared per-username throttle and assess brief targeted lockout/DoS trade-off.
-- [ ] Different username/IP buckets do not unexpectedly block each other; verify forwarded-IP headers are trustworthy in deployed gateway.
+- [ ] Verify separate usernames have independent counters; assess the trade-off that an attacker can deliberately trigger a short lockout for a targeted username.
 - [ ] Member A with lifetime grant reads assigned ebook prompts; Member B without grant cannot select them via REST; unauthenticated/anon cannot read them; Admin can read/manage.
 - [ ] Existing prompt SELECT policies are removed and replaced by one ownership policy; verify other pages/query paths still behave correctly.
 - [ ] Profile/audit data is inaccessible to member; own grant row may be read only as permitted by RLS.
