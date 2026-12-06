@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const supabase=createClient('https://mcrqkinuaoyycrolqcpc.supabase.co','sb_publishable_VgyaodaqNjjO2OtcJjGBuw_9mDKGeTH');
-const $=id=>document.getElementById(id),status=(s,err=false)=>{$('status').textContent=s;$('status').style.color=err?'#a52d32':''};let ebookId=null;\nconst cat=$('category'),customCat=$('custom-category');cat.addEventListener('change',()=>{const show=cat.value==='__other__';customCat.classList.toggle('hidden',!show);customCat.required=show;if(!show)customCat.value='';});
+const $=id=>document.getElementById(id),status=(s,err=false)=>{$('status').textContent=s;$('status').style.color=err?'#a52d32':''};let ebookId=null;
+const cat=$('category'),customCat=$('custom-category');cat.addEventListener('change',()=>{const show=cat.value==='__other__';customCat.classList.toggle('hidden',!show);customCat.required=show;if(!show)customCat.value='';});
 
 const imageFile=$('image-file'),imageUrl=$('image'),previewWrap=$('image-preview-wrap'),preview=$('image-preview'),uploadStatus=$('upload-status');
 let uploadedPath=null;
