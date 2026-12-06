@@ -430,3 +430,6 @@ body.ebook-landing footer{
 .toc-card small{font-size:12px;color:var(--muted);margin-top:7px}
 .toc-arrow{margin-top:auto;padding-top:22px;font-size:12px;color:var(--rose)}
 @media(max-width:620px){.toc-grid{grid-template-columns:1fr;gap:14px}.toc-card{min-height:210px;padding:22px}}
+
+/* Gallery cards: remove decorative cover-frame overlay from prompt thumbnails */
+.prompt-grid .thumb:before{content:none!important;display:none!important}
