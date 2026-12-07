@@ -53,6 +53,13 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
  .detail-wrap .copy-btn{width:100%;font-size:12px}
 }
 </style>
+<style>
+.detail-copy-status{min-height:24px;text-align:center;color:#8d292d;font-size:12px;font-weight:500;margin:8px 0}
+.prompt-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;margin:10px 0 0;color:#987d6a;font-size:11px}
+.prompt-nav-link{display:inline-flex;padding:10px 14px;border:1px solid #e4d3c2;border-radius:24px;background:#fffaf4;color:#8d292d;text-decoration:none;font-weight:500;white-space:nowrap;transition:.2s}
+.prompt-nav-link:hover{background:#a52d32;color:#fff;border-color:#a52d32}.prompt-nav-link[hidden]{display:none}
+@media(max-width:480px){.prompt-navigation{gap:5px;font-size:10px}.prompt-nav-link{padding:9px 10px}}
+</style>
 <style>.detail-actions{display:flex;justify-content:flex-end;gap:9px;margin:0 0 12px}.detail-actions a,.detail-actions button{font:500 12px Kanit,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:24px;cursor:pointer;transition:.2s}.detail-home{border:1px solid #e3d1bd;background:#fffaf4;color:#805b45}.detail-logout{border:1px solid #e7c7c4;background:#fff3f1;color:#9a3437}.detail-actions a:hover{background:#a52d32;color:white}.detail-logout:hover{background:#a52d32;color:#fff}@media(max-width:760px){.detail-actions{margin-bottom:8px}.detail-actions a,.detail-actions button{padding:8px 12px;font-size:11px}}</style>
   <script>document.documentElement.style.visibility="hidden";</script>
 </head>
@@ -73,10 +80,11 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
       <div class="prompt-empty" id="english-prompt">English translation will be added here.</div>
       <button class="copy-btn" data-copy="english-prompt" disabled>Copy English Prompt</button>
     </section>
-
+    <div class="detail-copy-status" id="copy-status" role="status" aria-live="polite"></div>
+    <nav class="prompt-navigation" aria-label="นำทาง Prompt"><a id="prev-prompt" class="prompt-nav-link" href="#" hidden>← Prompt ก่อนหน้า</a><span id="prompt-position">กำลังโหลดลำดับ…</span><a id="next-prompt" class="prompt-nav-link" href="#" hidden>Prompt ถัดไป →</a></nav>
   </main>
   <footer><span>© Kru Sandra</span><span>Made for creators ♡</span></footer>
   <script type="module" src="assets/js/member-guard.js"></script>
-  <script type="module" src="assets/js/detail.js?v=nav1"></script>
+  <script type="module" src="assets/js/detail.js?v=nav2"></script>
 </body>
 </html>
