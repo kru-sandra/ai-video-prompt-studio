@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 (() => {
  const supabase=createClient('https://mcrqkinuaoyycrolqcpc.supabase.co','sb_publishable_VgyaodaqNjjO2OtcJjGBuw_9mDKGeTH');
+ const logout=document.getElementById('detail-logout');if(logout)logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='กำลังออกจากระบบ…';try{const {error}=await supabase.auth.signOut();if(error)throw error;location.replace('login.html')}catch(e){logout.disabled=false;logout.textContent='ออกจากระบบ';alert('ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง')}});
  const params=new URLSearchParams(location.search),id=params.get('id');
  const title=document.getElementById('prompt-title'),subtitle=document.getElementById('prompt-subtitle'),preview=document.getElementById('detail-preview'),thai=document.getElementById('thai-prompt'),english=document.getElementById('english-prompt');
  const find=(r,keys)=>{for(const k of keys)if(r[k]!=null&&String(r[k]).trim())return String(r[k]);return ''};
