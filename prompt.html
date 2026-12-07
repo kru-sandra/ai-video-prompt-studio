@@ -62,30 +62,10 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
 </style>
 <style>.detail-actions{display:flex;justify-content:flex-end;gap:9px;margin:0 0 12px}.detail-actions a,.detail-actions button{font:500 12px Kanit,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:24px;cursor:pointer;transition:.2s}.detail-home{border:1px solid #e3d1bd;background:#fffaf4;color:#805b45}.detail-logout{border:1px solid #e7c7c4;background:#fff3f1;color:#9a3437}.detail-actions a:hover{background:#a52d32;color:white}.detail-logout:hover{background:#a52d32;color:#fff}@media(max-width:760px){.detail-actions{margin-bottom:8px}.detail-actions a,.detail-actions button{padding:8px 12px;font-size:11px}}</style>
   <script>document.documentElement.style.visibility="hidden";</script>
-<style>
-.studio-header{position:relative;display:flex;align-items:center;gap:18px;width:100%;min-height:76px;margin:0 0 20px;padding:14px 22px;border:1px solid #8e2635;border-radius:0 0 18px 18px;background:linear-gradient(115deg,#65091e 0%,#a10f32 52%,#65091e 100%);box-shadow:0 9px 25px #5b10221c;color:#fff;box-sizing:border-box}
-.studio-menu{flex:0 0 auto;border:0;background:transparent;color:#fff;font:30px/1 Kanit,sans-serif;cursor:pointer;padding:0 3px}
-.studio-divider{height:42px;width:1px;background:#ffffff55;flex:0 0 1px}
-.studio-brand{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
-.studio-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:9px;background:linear-gradient(145deg,#e83d5a,#8e0b28);font-size:22px;box-shadow:0 4px 12px #31000b55}
-.studio-brand strong{display:block;font-size:clamp(17px,2.1vw,25px);font-weight:600;line-height:1.15;color:#fff}
-.studio-brand small{display:block;font-size:11px;color:#f9e8ec;line-height:1.5}
-.studio-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.studio-actions a,.studio-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;border:1px solid #e9b2a9;border-radius:30px;background:#ffffff08;color:#fff;text-decoration:none;font:500 13px Kanit,sans-serif;white-space:nowrap;cursor:pointer;transition:.2s}
-.studio-actions a:hover,.studio-actions button:hover{background:#fff;color:#8b1230}
-.studio-menu-pop{position:absolute;z-index:20;left:18px;top:calc(100% + 7px);padding:12px 16px;border:1px solid #ead4c9;border-radius:12px;background:#fffaf4;box-shadow:0 10px 28px #3b18201c}
-.studio-menu-pop a{color:#8d292d;text-decoration:none;font-size:13px}
-@media(max-width:600px){.studio-header{gap:9px;padding:11px 12px;min-height:66px}.studio-menu{font-size:24px}.studio-divider{height:34px}.studio-mark{display:none}.studio-brand strong{font-size:15px}.studio-brand small{font-size:8px}.studio-actions{gap:5px}.studio-actions a,.studio-actions button{padding:7px 9px;font-size:10px;gap:4px}.studio-actions span{display:none}}
-</style>\n</head>
+\n</head>
 <body>
   <main class="page-wrap detail-wrap">
-    <header class="studio-header">
-  <button class="studio-menu" id="studio-menu" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
-  <span class="studio-divider"></span>
-  <div class="studio-brand"><span class="studio-mark">▶</span><div><strong>AI Video Prompt Studio</strong><small>100 VIDEO PROMPTS – คลัง Prompt VDO ปักตะกร้า</small></div></div>
-  <nav class="studio-actions" aria-label="เมนูหลัก"><a href="index.html">⌂ <span>หน้าหลัก</span></a><button id="detail-logout" type="button">↪ <span>ออกจากระบบ</span></button></nav>
-  <div class="studio-menu-pop" id="studio-menu-pop" hidden><a href="gallery.html">← กลับคลัง Prompt</a></div>
-</header>
+    <nav class="detail-actions" aria-label="เมนูหน้า Prompt"><a class="detail-home" href="index.html">⌂ <span>หน้าหลัก</span></a><button class="detail-logout" id="detail-logout" type="button">↪ <span>ออกจากระบบ</span></button></nav>
     <a class="back-link" href="gallery.html">← กลับคลัง Prompt</a>
     <section class="page-heading"><p class="eyebrow">PROMPT DETAILS</p><h1 id="prompt-title">Prompt <em>001</em></h1><p id="prompt-subtitle">รายละเอียด Prompt จะอยู่ในหน้านี้</p></section>
     <div class="detail-preview" id="detail-preview"><div class="preview-placeholder"><span>✦</span><b>ภาพตัวอย่างผลงาน</b><small>เพิ่มภาพจริงของ Prompt นี้ภายหลัง</small></div></div>
