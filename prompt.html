@@ -62,14 +62,14 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
 </style>
 <style>.detail-actions{display:flex;justify-content:flex-end;gap:9px;margin:0 0 12px}.detail-actions a,.detail-actions button{font:500 12px Kanit,sans-serif;text-decoration:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:24px;cursor:pointer;transition:.2s}.detail-home{border:1px solid #e3d1bd;background:#fffaf4;color:#805b45}.detail-logout{border:1px solid #e7c7c4;background:#fff3f1;color:#9a3437}.detail-actions a:hover{background:#a52d32;color:white}.detail-logout:hover{background:#a52d32;color:#fff}@media(max-width:760px){.detail-actions{margin-bottom:8px}.detail-actions a,.detail-actions button{padding:8px 12px;font-size:11px}}</style>
   <script>document.documentElement.style.visibility="hidden";</script>
-</head>
+<style>.detail-wrap .usage-steps{margin:8px 0 0;padding-left:22px;color:#80685a}.detail-wrap .usage-steps li{padding:3px 0 5px 4px;line-height:1.8}.detail-wrap .usage-steps li::marker{color:#a52d32;font-weight:600}@media(max-width:760px){.detail-wrap .usage-steps{padding-left:20px}.detail-wrap .usage-steps li{line-height:1.7}}</style>\n</head>
 <body>
   <main class="page-wrap detail-wrap">
     <nav class="detail-actions" aria-label="เมนูหน้า Prompt"><a class="detail-home" href="index.html">⌂ <span>หน้าหลัก</span></a><button class="detail-logout" id="detail-logout" type="button">↪ <span>ออกจากระบบ</span></button></nav>
     <a class="back-link" href="gallery.html">← กลับคลัง Prompt</a>
     <section class="page-heading"><p class="eyebrow">PROMPT DETAILS</p><h1 id="prompt-title">Prompt <em>001</em></h1><p id="prompt-subtitle">รายละเอียด Prompt จะอยู่ในหน้านี้</p></section>
     <div class="detail-preview" id="detail-preview"><div class="preview-placeholder"><span>✦</span><b>ภาพตัวอย่างผลงาน</b><small>เพิ่มภาพจริงของ Prompt นี้ภายหลัง</small></div></div>
-    <aside class="tip-box"><b>วิธีใช้งาน</b><p>คัดลอก Prompt แล้วนำไปวางใน Gemini พร้อมแนบภาพอ้างอิงตามคำแนะนำของ Prompt แต่ละรายการ</p></aside>
+    <aside class="tip-box"><b>วิธีใช้งาน</b><ol class="usage-steps"><li>เตรียมภาพสินค้าที่ต้องการนำมาสร้างวิดีโอ โดยเลือกภาพที่ชัดเจนและเห็นรายละเอียดสินค้า</li><li>เปิดแอป Gemini หรือเข้าใช้งานผ่านเว็บไซต์ Gemini</li><li>อัปโหลดภาพสินค้าที่เตรียมไว้เข้าสู่ Gemini</li><li>คัดลอก Prompt จาก eBook เล่มนี้ แล้วนำไปวางในช่อง Prompt</li><li>กดส่งคำสั่ง รอ AI สร้างวิดีโอ แล้วตรวจสอบผลงานที่ได้</li></ol></aside>
     <section class="prompt-panel">
       <div class="panel-heading"><div><p class="eyebrow">READY TO USE</p><h2>Prompt ภาษาไทย</h2></div></div>
       <div class="prompt-empty" id="thai-prompt">Prompt ต้นฉบับจะถูกเพิ่มในส่วนนี้</div>
@@ -84,7 +84,7 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
     <nav class="prompt-navigation" aria-label="นำทาง Prompt"><a id="prev-prompt" class="prompt-nav-link" href="#" hidden>← Prompt ก่อนหน้า</a><span id="prompt-position">กำลังโหลดลำดับ…</span><a id="next-prompt" class="prompt-nav-link" href="#" hidden>Prompt ถัดไป →</a></nav>
   </main>
   <footer><span>© Kru Sandra</span><span>Made for creators ♡</span></footer>
-  <script>const mb=document.getElementById("studio-menu"),mp=document.getElementById("studio-menu-pop");mb?.addEventListener("click",()=>{const open=mp.hidden;mp.hidden=!open;mb.setAttribute("aria-expanded",String(open));});</script>\n  <script type="module" src="assets/js/member-guard.js"></script>
+  <script type="module" src="assets/js/member-guard.js"></script>
   <script type="module" src="assets/js/detail.js?v=nav2"></script>
 </body>
 </html>
