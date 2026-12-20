@@ -65,37 +65,7 @@ body:has(.detail-wrap){background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#
 <style>.detail-wrap .usage-steps{margin:8px 0 0;padding-left:22px;color:#80685a}.detail-wrap .usage-steps li{padding:3px 0 5px 4px;line-height:1.8}.detail-wrap .usage-steps li::marker{color:#a52d32;font-weight:600}@media(max-width:760px){.detail-wrap .usage-steps{padding-left:20px}.detail-wrap .usage-steps li{line-height:1.7}}</style>
 <style>.detail-back-gallery{margin-right:auto;border:1px solid #e4d3c2;background:#fffaf4;color:#946a57}.detail-back-gallery:hover{background:#a52d32;color:#fff;border-color:#a52d32}@media(max-width:760px){.detail-actions{flex-wrap:wrap}.detail-back-gallery{font-size:10px!important;padding:8px 10px!important}}</style>
 
-<style id="mobile-first-prompt-layout">
-/* Mobile-first layout: use the full available screen and avoid the narrow left column */
-html,body{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
-body:has(.detail-wrap){margin:0}
-.detail-wrap{width:100%;max-width:900px;margin:0 auto;padding-left:clamp(14px,3vw,28px);padding-right:clamp(14px,3vw,28px)}
-.detail-wrap .detail-preview{width:100%;max-width:560px}
-.detail-wrap .prompt-panel{width:100%;min-width:0}
-.detail-wrap .prompt-empty{overflow-wrap:anywhere;word-break:normal}
-.detail-wrap .tip-box{width:100%;max-width:760px}
-@media(max-width:760px){
-  .detail-wrap{width:100%;max-width:none;margin:0;padding:10px 14px 38px}
-  .detail-wrap .detail-actions{width:100%;justify-content:flex-start;gap:7px}
-  .detail-wrap .page-heading{width:100%;padding:14px 0 16px}
-  .detail-wrap .page-heading h1{font-size:clamp(27px,7vw,36px);line-height:1.2}
-  .detail-wrap .page-heading>p:last-child{font-size:13px;line-height:1.6}
-  .detail-wrap .detail-preview{width:100%;max-width:none;min-height:0;aspect-ratio:4/3;margin:0 0 14px;padding:4px}
-  .detail-wrap .detail-preview .detail-video-cover{min-height:0!important;height:100%!important}
-  .detail-wrap .detail-preview img,.detail-wrap .detail-preview video{width:100%;height:100%;object-fit:contain}
-  .detail-wrap .tip-box{width:100%;max-width:none;margin:12px 0 16px;padding:15px 14px 15px 54px;font-size:13px;line-height:1.7}
-  .detail-wrap .tip-box:before{left:11px;top:15px;width:32px;height:32px}
-  .detail-wrap .tip-box b{font-size:15px}
-  .detail-wrap .usage-steps{padding-left:18px}
-  .detail-wrap .usage-steps li{font-size:13px;line-height:1.7}
-  .detail-wrap .prompt-panel{width:100%;margin:12px 0;padding:15px;border-radius:14px}
-  .detail-wrap .panel-heading h2{font-size:19px}
-  .detail-wrap .prompt-empty{width:100%;max-height:none;min-height:100px;margin:12px 0;padding:13px;font-size:14px;line-height:1.8}
-  .detail-wrap .copy-btn{width:100%;min-height:48px;padding:12px 14px;font-size:15px;border-radius:12px}
-  .detail-wrap .prompt-navigation{width:100%;flex-wrap:wrap}
-  body>footer{width:100%;padding:14px;gap:8px;flex-wrap:wrap;font-size:10px}
-}
-</style>
+
 
 </head>
 <body>
